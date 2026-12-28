@@ -160,6 +160,160 @@ function dodgeGame(){
 }
 
 function tttGame(){let cells=Array(9).fill(''),turn='X',over=false;box.innerHTML='<h3>دوز ⭕</h3><p class="muted">نوبت بازیکن X</p><div class="ttt" id="board"></div><button class="btn" id="tttreset">شروع دوباره</button>';let status=box.querySelector('p'),board=document.getElementById('board');function win(){let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return lines.some(l=>l.every(i=>cells[i]===turn));}cells.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>{if(over||cells[i])return;cells[i]=turn;b.textContent=turn;if(win()){status.textContent='بازیکن '+turn+' برنده شد! 🎉';over=true}else if(cells.every(Boolean)){status.textContent='مساوی شد!';over=true}else{turn=turn==='X'?'O':'X';status.textContent='نوبت بازیکن '+turn}};board.appendChild(b)});document.getElementById('tttreset').onclick=tttGame;}
+function show(name){
+  clean();
+
+  if(name==="memory") memory();
+  if(name==="reaction") reaction();
+  if(name==="guess") guess();
+  if(name==="ttt") ttt();
+  if(name==="target") target();
+  if(name==="balloon") balloon();
+  if(name==="dodge") dodge();
+  if(name==="pong") pong();
+  if(name==="breakout") breakout();
+  if(name==="snake") snake();
+  if(name==="world") world();
+}
+ 
+function pong(){
+ box.innerHTML=`
+ <h2>🏓 Pong</h2>
+ <p>با کلیدهای بالا و پایین حرکت کن.</p>
+ <canvas id="pong" width="600" height="350" style="width:100%;max-width:600px;background:#09051d"></canvas>
+ <p id="pongScore">امتیاز: ۰</p>`;
+ const c=document.getElementById("pong");
+ const x=c.getContext("2d");
+ let y=140,bx=300,by=170,dx=4,dy=3,score=0;
+ document.onkeydown=e=>{
+ if(e.key==="ArrowUp")y-=20;
+ if(e.key==="ArrowDown")y+=20;
+ };
+ const timer=setInterval(()=>{
+ if(!document.getElementById("pong")){clearInterval(timer);return;}
+ x.fillStyle="#09051d";x.fillRect(0,0,600,350);
+ x.fillStyle="#22d3ee";x.fillRect(15,y,12,70);
+ x.fillStyle="#ff7139";x.fillRect(573,by-30,12,60);
+ x.beginPath();x.arc(bx,by,9,0,7);
+ x.fillStyle="white";x.fill();
+ bx+=dx;by+=dy;
+ if(by<9||by>341)dy=-dy;
+ if(bx<27&&by>y&&by<y+70){
+ dx=Math.abs(dx);score++;
+ document.getElementById("pongScore").textContent="امتیاز: "+score;
+ }
+ if(bx>573)dx=-Math.abs(dx);
+ if(bx<0){bx=300;by=170;dx=4;}
+ y=Math.max(0,Math.min(280,y));
+ },20);
+}
+
+function breakout(){
+ box.innerHTML=`
+ <h2>🧱 Breakout</h2>
+ <p>موس را حرکت بده تا توپ را برگردانی.</p>
+ <canvas id="breakCanvas" width="600" height="400" style="width:100%;max-width:600px;background:#09051d"></canvas>
+ <p id="breakScore">امتیاز: ۰</p>`;
+ const c=document.getElementById("breakCanvas");
+ const x=c.getContext("2d");
+ let bx=300,by=300,dx=3,dy=-3,p=250,score=0;
+ let blocks=[];
+ for(let r=0;r<4;r++)
+ for(let k=0;k<8;k++)
+ blocks.push([15+k*72,35+r*27,true]);
+ c.onmousemove=e=>{
+ const rect=c.getBoundingClientRect();
+ p=(e.clientX-rect.left)*600/rect.width-50;
+ };
+ const timer=setInterval(()=>{
+ if(!document.getElementById("breakCanvas")){
+ clearInterval(timer);return;
+ }
+ x.fillStyle="#09051d";x.fillRect(0,0,600,400);
+ blocks.forEach(b=>{
+ if(b[2]){
+ x.fillStyle=["#ff5733","#a855f7","#22d3ee","#facc15"][Math.floor(b[1]/27)%4];
+ x.fillRect(b[0],b[1],65,20);
+ }
+ });
+ x.fillStyle="white";x.fillRect(p,370,100,12);
+ x.beginPath();x.arc(bx,by,8,0,7);x.fill();
+ bx+=dx;by+=dy;
+ if(bx<8||bx>592)dx=-dx;
+ if(by<8)dy=-dy;
+ if(by>360&&bx>p&&bx<p+100)dy=-Math.abs(dy);
+ blocks.forEach(b=>{
+ if(b[2]&&bx>b[0]&&bx<b[0]+65&&by>b[1]&&by<b[1]+20){
+ b[2]=false;dy=Math.abs(dy);score++;
+ document.getElementById("breakScore").textContent="امتیاز: "+score;
+ }
+ });
+ if(by>400){bx=300;by=300;dy=-3;}
+ },20);
+}
+
+function snake(){
+ box.innerHTML=`
+ <h2>🐍 Snake</h2>
+ <p>با کلیدهای جهت‌نما حرکت کن.</p>
+ <canvas id="snakeCanvas" width="400" height="400" style="width:100%;max-width:400px;background:#09051d"></canvas>
+ <p id="snakeScore">امتیاز: ۰</p>`;
+ const c=document.getElementById("snakeCanvas");
+ const x=c.getContext("2d");
+ let s=[[200,200],[180,200],[160,200]];
+ let d=[20,0],f=[100,100],score=0;
+ document.onkeydown=e=>{
+ if(e.key==="ArrowUp"&&d[1]===0)d=[0,-20];
+ if(e.key==="ArrowDown"&&d[1]===0)d=[0,20];
+ if(e.key==="ArrowLeft"&&d[0]===0)d=[-20,0];
+ if(e.key==="ArrowRight"&&d[0]===0)d=[20,0];
+ };
+ const timer=setInterval(()=>{
+ if(!document.getElementById("snakeCanvas")){
+ clearInterval(timer);return;
+ }
+ let h=[s[0][0]+d[0],s[0][1]+d[1]];
+ if(h[0]<0||h[0]>=400||h[1]<0||h[1]>=400||
+ s.some(a=>a[0]===h[0]&&a[1]===h[1])){
+ s=[[200,200],[180,200],[160,200]];
+ d=[20,0];score=0;
+ }else{
+ s.unshift(h);
+ if(h[0]===f[0]&&h[1]===f[1]){
+ score++;
+ f=[Math.floor(Math.random()*20)*20,Math.floor(Math.random()*20)*20];
+ }else s.pop();
+ }
+ x.fillStyle="#09051d";x.fillRect(0,0,400,400);
+ x.fillStyle="#22c55e";
+ s.forEach(a=>x.fillRect(a[0],a[1],18,18));
+ x.fillStyle="#ff5733";x.fillRect(f[0],f[1],18,18);
+ document.getElementById("snakeScore").textContent="امتیاز: "+score;
+ },130);
+}
+
+function world(){
+ box.innerHTML=`
+ <h2>🌍 Block World</h2>
+ <p>روی خانه‌ها بزن تا بلوک‌ها تغییر کنند.</p>
+ <div id="worldGrid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:420px;margin:auto"></div>`;
+ const w=document.getElementById("worldGrid");
+ const colors=["#25834b","#8b5a2b","#777","#2876bc","#d5a63b"];
+ const emojis=["🌿","🟫","🪨","🟦","🟨",""];
+ for(let i=0;i<100;i++){
+ let b=document.createElement("button"),n=0;
+ b.style.aspectRatio="1";
+ b.style.padding="0";
+ b.textContent="🌿";
+ b.onclick=()=>{
+ n=(n+1)%6;
+ b.style.background=n===0?"#25834b":colors[n-1];
+ b.textContent=emojis[n];
+ };
+ w.appendChild(b);
+ }
+}
+
 document.querySelectorAll('.game-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.game));
 document.querySelectorAll('.chip[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip[data-filter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.card').forEach(c=>c.style.display=b.dataset.filter==='all'||c.dataset.cat===b.dataset.filter?'':'none')});
 show('memory');

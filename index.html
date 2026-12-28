@@ -19,6 +19,74 @@ main{max-width:1120px;margin:auto;padding:0 22px 60px}.section-head{display:flex
 .gamebox{background:#0b1120;border-radius:17px;padding:22px;min-height:190px;text-align:center}.gamebox h3{margin-top:0}.gamebox input{max-width:170px;padding:10px;border-radius:9px;border:1px solid #526080;background:#18233a;color:white;font:16px Vazirmatn;text-align:center}.gamebox button{margin:7px}.muted{color:var(--muted);font-size:13px}.cards{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;max-width:400px;margin:15px auto}.memory{width:62px;height:62px;background:#27345a;border:1px solid #53628c;border-radius:12px;color:white;font-size:25px;cursor:pointer}.memory.done{background:#15584f}.ttt{display:grid;grid-template-columns:repeat(3,65px);gap:6px;justify-content:center;margin:15px}.ttt button{height:65px;background:#202d4b;color:white;border:0;border-radius:10px;font-size:25px;cursor:pointer}
 footer{text-align:center;color:#71809f;padding:25px;border-top:1px solid #ffffff12;font-size:13px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:160px;font-size:75px}nav{gap:12px}}@media(max-width:500px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.hero{margin-top:5px}}
+ 
+/* GAMEZONE GALAXY + FIRE THEME */
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, #40116b 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #6b1726 0%, transparent 35%),
+    linear-gradient(135deg, #08051c, #160b2c, #250b20);
+  color: #ffffff;
+}
+
+header {
+  background: linear-gradient(120deg, #210b45, #65152d);
+  border: 1px solid #ff793d;
+  box-shadow: 0 0 18px #ff4d3044;
+  border-radius: 18px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #32105c, #761b32, #180b35);
+  border: 1px solid #ff793d;
+  box-shadow: 0 0 22px #ff552c55;
+  border-radius: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, #24113d, #35132e);
+  border: 1px solid #a34a68;
+  border-radius: 15px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #ff642f88;
+  border-color: #ff793d;
+}
+
+button {
+  background: linear-gradient(120deg, #7022b8, #e34b24);
+  color: white;
+  border: 1px solid #ffad68;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  box-shadow: 0 0 15px #ff642f;
+  transform: scale(1.03);
+}
+
+h1, h2, h3 {
+  color: #ffb36b;
+  text-shadow: 0 0 12px #ff552c88;
+}
+
+input {
+  background: #160d2b;
+  color: white;
+  border: 1px solid #a34a68;
+  border-radius: 8px;
+}
+
+footer {
+  color: #ffb36b;
+  border-top: 1px solid #ff793d44;
+}
+
 </style>
 </head>
 <body>

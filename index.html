@@ -3,617 +3,220 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090719">
-<title>GAMEZONE | AMIR TR</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMIR TR | 3D GameZone</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
-
-:root{
- --bg:#080719;--panel:#17132d;--purple:#9855ff;
- --blue:#25dfff;--pink:#ff45c8;--white:#fff;
-}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
 *{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at top,#29134c,var(--bg) 65%);
- color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif;
-}
-header{
- text-align:center;padding:65px 15px 55px;
- background:linear-gradient(130deg,#130a31dd,#090719dd),
- url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1500') center/cover;
- border-bottom:2px solid #9855ff;
-}
-.logo{
- font-size:clamp(42px,8vw,82px);font-weight:900;
- text-shadow:0 0 15px var(--purple),0 0 40px var(--blue);
-}
-.creator{
- font-size:clamp(30px,5vw,48px);font-weight:900;
- color:var(--blue);text-shadow:0 0 20px var(--blue);
-}
-header p{color:#d8cbff}
-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-a,.main-btn{
- color:white;text-decoration:none;padding:11px 20px;border-radius:30px;
- background:linear-gradient(100deg,#853cff,#168bff);
- border:0;font:inherit;cursor:pointer;
-}
-.container{width:min(1150px,94%);margin:35px auto}
-h2.section{text-align:center;color:#c9aaff;margin:35px 0}
-.games{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;
-}
-.card{
- background:var(--panel);border:1px solid #ffffff22;border-radius:18px;
- overflow:hidden;transition:.3s;box-shadow:0 8px 25px #0006;
-}
-.card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 0 25px #8145ff77}
-.cover{
- height:155px;display:grid;place-items:center;background-size:cover;
- background-position:center;position:relative;
-}
-.cover:after{content:"";position:absolute;inset:0;background:#09071966}
-.cover span{font-size:70px;z-index:1;filter:drop-shadow(0 0 15px white)}
-.card-content{padding:15px}
-.card h3{margin:0 0 7px}
-.card p{color:#c6bbdf;font-size:13px;min-height:38px}
-.record{color:#ffd86b;font-size:13px;margin:12px 0}
-.play{
- width:100%;padding:11px;border:0;border-radius:10px;
- color:white;font:inherit;font-weight:bold;cursor:pointer;
- background:linear-gradient(100deg,#853cff,#168bff);
-}
-#playArea{
- display:none;margin-top:30px;padding:20px;border-radius:20px;
- background:linear-gradient(145deg,#211843,#100d23);
- border:1px solid #9855ff;box-shadow:0 0 25px #743aff55;text-align:center;
-}
-#gameTitle{color:#c7a6ff}
-#gamebox{min-height:180px;padding:12px;overflow:hidden}
-.game-info{color:#ffd86b;margin:10px}
-.game-button{
- background:#7541db;color:white;border:0;padding:10px 17px;
- border-radius:10px;margin:5px;font:inherit;cursor:pointer;
-}
-canvas{max-width:100%;border:2px solid #9855ff;border-radius:12px;
- background:#080719;touch-action:none}
-input{padding:10px;border-radius:9px;border:1px solid #9855ff;
- background:#090719;color:white;font:inherit;max-width:100%}
-#worldCanvas{width:100%;height:440px;display:block;border:0}
-.help{color:#bdb2df;font-size:13px}
-footer{text-align:center;padding:35px;color:#a99acb}
+body{margin:0;color:#fff;font-family:Vazirmatn,Tahoma;background:radial-gradient(ellipse at 50% 0,#30205e,#090817 65%);min-height:100vh;overflow-x:hidden}
+header{text-align:center;padding:35px 12px 20px;perspective:700px}
+.logo{font-size:clamp(42px,9vw,85px);font-weight:900;letter-spacing:5px;color:#fff;text-shadow:0 0 10px #a78bfa,0 0 30px #8b5cf6,0 0 65px #22d3ee;transform:rotateX(10deg)}
+header p{color:#c4b5fd;margin:0}
+.wrap{width:min(1150px,94%);margin:auto}
+.hero{padding:24px;text-align:center;border:1px solid #8061bd;border-radius:22px;background:linear-gradient(135deg,#28164cdd,#102d48dd);box-shadow:0 18px 35px #0008,inset 0 1px 15px #ffffff18;transform:perspective(900px) rotateX(2deg)}
+.hero h1{margin:0 0 8px}
+.hero p{margin:0;color:#d9d3ef}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:25px 0}
+.card{min-height:170px;border:1px solid #5b4a88;border-radius:18px;background:linear-gradient(145deg,#282044,#101326);color:white;padding:15px;text-align:center;cursor:pointer;box-shadow:0 12px 20px #0008,inset 0 1px 12px #ffffff12;transform:perspective(700px) rotateX(4deg);transition:.25s;font:inherit}
+.card:hover{transform:perspective(700px) rotateX(0) translateY(-9px) rotateY(-3deg);border-color:#67e8f9;box-shadow:0 20px 35px #5b21b655}
+.icon{font-size:48px;filter:drop-shadow(0 0 12px #a78bfa)}
+.card h3{margin:8px 0 3px}
+.card p{font-size:12px;color:#c5bddf;margin:0}
+.card small{display:block;color:#67e8f9;margin-top:8px}
+#gamePanel{display:none;margin:25px 0 35px;padding:15px;border:1px solid #8061bd;border-radius:20px;background:#100e25eF;box-shadow:0 20px 50px #0009}
+.gameHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,.action,input{font:inherit}
+.action{border:1px solid #a78bfa;border-radius:10px;padding:8px 15px;color:white;background:linear-gradient(120deg,#7c3aed,#2563eb);cursor:pointer}
+.action:hover{filter:brightness(1.2)}
+#stage{height:min(62vh,520px);min-height:320px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#14264a,#080817);border:1px solid #514276;margin-top:12px;touch-action:none}
+#stage canvas{width:100%;height:100%;display:block}
+#message{text-align:center;color:#67e8f9;min-height:30px;padding:8px}
+#controls{text-align:center;margin:10px}
+#controls input{width:110px;background:#080817;color:white;border:1px solid #7662a9;border-radius:8px;padding:8px}
+footer{text-align:center;padding:25px;color:#aaa1c7}
+@media(max-width:550px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px;min-height:155px}.icon{font-size:38px}#stage{min-height:300px}}
 </style>
 </head>
-
 <body>
 <header>
- <div class="logo">🎮 GAMEZONE</div>
- <div class="creator">AMIR TR</div>
- <p>دنیای بازی‌های هیجان‌انگیز و سرگرمی!</p>
- <nav>
-  <a href="#games">بازی‌ها</a>
-  <a href="#about">درباره ما</a>
- </nav>
+ <div class="logo">AMIR TR</div>
+ <p>🌌 دنیای سه‌بعدی بازی‌ها | 3D GAMEZONE 🌌</p>
 </header>
-
-<main class="container" id="games">
- <h2 class="section">🔥 انتخاب بازی مورد علاقه‌ات</h2>
- <div class="games" id="gamesList"></div>
-
- <section id="playArea">
-  <h2 id="gameTitle">بازی</h2>
-  <div class="game-info" id="gameScore"></div>
-  <div id="gamebox"></div>
-  <button class="main-btn" id="closeGame">بستن بازی</button>
+<main class="wrap">
+ <section class="hero">
+  <h1>به دنیای سه‌بعدی GameZone خوش آمدی!</h1>
+  <p>۱۱ بازی هیجان‌انگیز در یک دنیای نئونی سه‌بعدی</p>
  </section>
-
- <section id="about">
-  <h2 class="section">درباره GameZone</h2>
-  <p style="text-align:center;color:#c3b9dd">
-   طراحی و مدیریت: AMIR TR 🎮
-  </p>
+ <h2>🎮 انتخاب بازی</h2>
+ <section class="games" id="games">
+  <button class="card" data-id="memory"><div class="icon">🧠</div><h3>حافظه قوی</h3><p>کارت‌های مشابه را پیدا کن</p><small>رکورد: <b id="r-memory">۰</b></small></button>
+  <button class="card" data-id="reaction"><div class="icon">⚡</div><h3>سرعت واکنش</h3><p>به‌موقع هدف را بزن</p><small>رکورد: <b id="r-reaction">۰</b></small></button>
+  <button class="card" data-id="guess"><div class="icon">🔢</div><h3>حدس عدد</h3><p>عدد مخفی را پیدا کن</p><small>رکورد: <b id="r-guess">۰</b></small></button>
+  <button class="card" data-id="ttt"><div class="icon">❌</div><h3>دوز سه‌بعدی</h3><p>سه مهره را ردیف کن</p><small>رکورد: <b id="r-ttt">۰</b></small></button>
+  <button class="card" data-id="target"><div class="icon">🎯</div><h3>نشانه‌گیری</h3><p>هدف‌های سه‌بعدی را بزن</p><small>رکورد: <b id="r-target">۰</b></small></button>
+  <button class="card" data-id="balloon"><div class="icon">🎈</div><h3>بادکنک‌ها</h3><p>بادکنک‌ها را بترکان</p><small>رکورد: <b id="r-balloon">۰</b></small></button>
+  <button class="card" data-id="dodge"><div class="icon">☄️</div><h3>جاخالی</h3><p>از موانع فرار کن</p><small>رکورد: <b id="r-dodge">۰</b></small></button>
+  <button class="card" data-id="pong"><div class="icon">🏓</div><h3>Pong سه‌بعدی</h3><p>توپ را به حریف برگردان</p><small>رکورد: <b id="r-pong">۰</b></small></button>
+  <button class="card" data-id="breakout"><div class="icon">🧱</div><h3>Breakout سه‌بعدی</h3><p>بلوک‌ها را نابود کن</p><small>رکورد: <b id="r-breakout">۰</b></small></button>
+  <button class="card" data-id="snake"><div class="icon">🐍</div><h3>مار سه‌بعدی</h3><p>غذا بخور و بزرگ شو</p><small>رکورد: <b id="r-snake">۰</b></small></button>
+  <button class="card" data-id="world"><div class="icon">🌍</div><h3>Block World</h3><p>دنیای بلوکی خودت را بساز</p><small>ساخت‌وساز آزاد</small></button>
+ </section>
+ <section id="gamePanel">
+  <div class="gameHead"><h2 id="gameTitle">بازی</h2><button class="action" id="close">✖ بازگشت</button></div>
+  <div id="stage"></div>
+  <div id="message"></div>
+  <div id="controls"></div>
  </section>
 </main>
-
-<footer>© 2026 GAMEZONE | AMIR TR</footer>
+<footer>ساخته شده توسط <b>AMIR TR</b> | 3D GAMEZONE</footer>
 
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
 
-const games=[
- ["memory","حافظه قوی","جفت کارت‌های مشابه را پیدا کن.","🧠","photo-1511512578047-dfb367046420"],
- ["reaction","سرعت واکنش","سرعت واکنشت را امتحان کن.","⚡","photo-1542751371-adc38448a05e"],
- ["guess","حدس عدد","عدد مخفی را پیدا کن.","🔢","photo-1550745165-9bc0b252726f"],
- ["ttt","بازی دوز","سه علامت را در یک ردیف قرار بده.","❌","photo-1493711662062-fa541adb3fc8"],
- ["target","نشانه‌گیری","هدف‌ها را پیدا کن.","🎯","photo-1542751371-adc38448a05e"],
- ["balloon","ترکاندن بادکنک","بادکنک‌ها را بترکان.","🎈","photo-1511512578047-dfb367046420"],
- ["dodge","جاخالی","از موانع دوری کن.","☄️","photo-1511512578047-dfb367046420"],
- ["pong","پینگ‌پنگ سه‌بعدی","با حریف هوشمند مسابقه بده.","🏓","photo-1542751371-adc38448a05e"],
- ["breakout","Breakout","آجرها را نابود کن.","🧱","photo-1550745165-9bc0b252726f"],
- ["snake","Snake","مار را هدایت کن.","🐍","photo-1511512578047-dfb367046420"],
- ["world","Block World 3D","دنیای مکعبی خودت را بساز.","🌍","photo-1511512578047-dfb367046420"]
-];
-
-const list=document.getElementById("gamesList");
-const box=document.getElementById("gamebox");
-const area=document.getElementById("playArea");
-let current="",score=0,cleanup=null;
-
-function best(id){return Number(localStorage.getItem("gz-best-"+id)||0)}
-function updateScore(n){
- score=n;
- if(n>best(current))localStorage.setItem("gz-best-"+current,n);
- document.getElementById("gameScore").textContent=
- "امتیاز: "+score+" | 🏆 رکورد: "+best(current);
- const el=document.getElementById("best-"+current);
- if(el)el.textContent=best(current);
-}
-function renderCards(){
- list.innerHTML=games.map(g=>`
- <article class="card">
-  <div class="cover" style="background-image:linear-gradient(#130b3880,#130b3880),url(https://images.unsplash.com/${g[4]}?w=700)">
-   <span>${g[3]}</span>
-  </div>
-  <div class="card-content">
-   <h3>${g[1]}</h3><p>${g[2]}</p>
-   <div class="record">🏆 بهترین رکورد: <b id="best-${g[0]}">${best(g[0])}</b></div>
-   <button class="play" data-game="${g[0]}">شروع بازی</button>
-  </div>
- </article>`).join("");
- list.querySelectorAll("[data-game]").forEach(b=>{
-  b.addEventListener("click",()=>showGame(b.dataset.game));
- });
-}
-function btn(label,fn){
- const b=document.createElement("button");
- b.className="game-button";b.textContent=label;b.addEventListener("click",fn);
- return b;
-}
-function closeGame(){
- if(cleanup){cleanup();cleanup=null}
- box.innerHTML="";area.style.display="none";
-}
-document.getElementById("closeGame").onclick=closeGame;
-
-function showGame(id){
- closeGame();current=id;score=0;
- area.style.display="block";
- document.getElementById("gameTitle").textContent=games.find(g=>g[0]===id)[1];
- updateScore(0);area.scrollIntoView({behavior:"smooth"});
- const funcs={memory:memoryGame,reaction:reactionGame,guess:guessGame,
- ttt:tttGame,target:targetGame,balloon:balloonGame,dodge:dodgeGame,
- pong:pongGame,breakout:breakoutGame,snake:snakeGame,world:worldGame};
- funcs[id]();
-}
-
-// 1 - MEMORY
-function memoryGame(){
- let symbols=["🍎","🍎","🚀","🚀","🎮","🎮","⭐","⭐","🐱","🐱","💎","💎"];
- symbols.sort(()=>Math.random()-.5);
- let first=null,lock=false,matches=0;
- const grid=document.createElement("div");
- grid.style.cssText="display:grid;grid-template-columns:repeat(4,65px);gap:9px;justify-content:center";
- symbols.forEach(s=>{
-  const b=btn("❔",()=>{
-   if(lock||b.dataset.done||b===first)return;
-   b.textContent=s;
-   if(!first){first=b;return}
-   lock=true;
-   if(first.textContent===b.textContent){
-    first.dataset.done="1";b.dataset.done="1";matches++;
-    updateScore(matches);first=null;lock=false;
-    if(matches===6)box.append(" 🎉 برنده شدی!");
-   }else setTimeout(()=>{
-    first.textContent="❔";b.textContent="❔";first=null;lock=false;
-   },650);
-  });
-  b.style.height="60px";b.style.fontSize="25px";grid.append(b);
- });
- box.append(grid);
-}
-
-// 2 - REACTION
-function reactionGame(){
- let waiting=false,start=0,timer=null,ended=false;
- const msg=document.createElement("p");
- const b=btn("شروع",()=>{
-  clearTimeout(timer);waiting=false;ended=false;b.disabled=true;
-  b.textContent="صبر کن...";
-  msg.textContent="منتظر سبز شدن صفحه باش!";
-  timer=setTimeout(()=>{
-   waiting=true;start=Date.now();b.disabled=false;b.textContent="الان کلیک کن!";
-  },1200+Math.random()*2500);
- });
- b.onclick=()=>{
-  if(ended)return;
-  if(waiting){
-   let t=Date.now()-start;waiting=false;ended=true;
-   msg.textContent=t+" میلی‌ثانیه!";
-   updateScore(Math.max(1,Math.round(10000/t)));
-   b.textContent="دوباره بازی";
-  }else if(!b.disabled){
-   clearTimeout(timer);msg.textContent="زود کلیک کردی! دوباره شروع کن.";
-   b.textContent="شروع دوباره";ended=true;
-  }
- };
- box.append(msg,b);
-}
-
-// 3 - GUESS
-function guessGame(){
- let answer=Math.floor(Math.random()*100)+1,tries=0,ended=false;
- const input=document.createElement("input");input.type="number";input.placeholder="عدد ۱ تا ۱۰۰";
- const msg=document.createElement("p");
- const b=btn("حدس بزن",()=>{
-  if(ended)return;
-  let n=Number(input.value);if(!n||n>100||n<1)return;
-  tries++;
-  if(n===answer){ended=true;msg.textContent="درست حدس زدی! 🎉";updateScore(Math.max(1,101-tries))}
-  else msg.textContent=n>answer?"عدد کوچک‌تره!":"عدد بزرگ‌تره!";
- });
- box.append(input,b,msg);
-}
-
-// 4 - TIC TAC TOE
-function tttGame(){
- let cells=Array(9).fill(""),turn="X",ended=false;
- const grid=document.createElement("div");
- grid.style.cssText="display:grid;grid-template-columns:repeat(3,75px);gap:7px;justify-content:center";
- const msg=document.createElement("p");msg.textContent="نوبت X";
- function start(){
-  cells=Array(9).fill("");turn="X";ended=false;msg.textContent="نوبت X";
-  [...grid.children].forEach(b=>b.textContent="");
+const $=s=>document.querySelector(s);
+const panel=$("#gamePanel"),stage=$("#stage"),msg=$("#message"),ui=$("#controls");
+let renderer,scene,camera,orbit,raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+let objects=[],clickables=[],timer=null,raf=0,active="",update=()=>{},pick=()=>{},move=()=>{};
+let score=0,finished=false,clock=new THREE.Clock();
+const mats={
+ purple:new THREE.MeshStandardMaterial({color:0x8855ff,metalness:.35,roughness:.3}),
+ cyan:new THREE.MeshStandardMaterial({color:0x20dff2,metalness:.3,roughness:.25}),
+ pink:new THREE.MeshStandardMaterial({color:0xff55ad,metalness:.25,roughness:.3}),
+ green:new THREE.MeshStandardMaterial({color:0x48d66b,roughness:.45}),
+ gold:new THREE.MeshStandardMaterial({color:0xffca55,metalness:.4,roughness:.3}),
+ stone:new THREE.MeshStandardMaterial({color:0x81899b,roughness:.8}),
+ wood:new THREE.MeshStandardMaterial({color:0x95602f}),
+ grass:new THREE.MeshStandardMaterial({color:0x4a9b45}),
+ dark:new THREE.MeshStandardMaterial({color:0x222944})
+};
+const boxGeo=new THREE.BoxGeometry(1,1,1),sphereGeo=new THREE.SphereGeometry(.48,24,18);
+function say(t){msg.textContent=t}
+function add(mesh,click=null){scene.add(mesh);objects.push(mesh);if(click){mesh.userData.pick=click;clickables.push(mesh)}return mesh}
+function cube(x,y,z,mat="purple",click=null,sx=1,sy=1,sz=1){let m=new THREE.Mesh(boxGeo,mats[mat]||mats.purple);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;return add(m,click)}
+function ball(x,y,z,mat="cyan",click=null,r=.48){let m=new THREE.Mesh(sphereGeo,mats[mat]||mats.cyan);m.position.set(x,y,z);m.scale.setScalar(r/.48);m.castShadow=true;return add(m,click)}
+function floor(size=12){let m=new THREE.Mesh(new THREE.BoxGeometry(size,.35,size),new THREE.MeshStandardMaterial({color:0x171d3a,metalness:.3,roughness:.7}));m.position.y=-.3;scene.add(m);objects.push(m)}
+function clearScene(){for(const o of objects){scene.remove(o);if(o.geometry&&o.geometry!==boxGeo&&o.geometry!==sphereGeo)o.geometry.dispose()}objects=[];clickables=[]}
+function setup(id){
+ cleanup();active=id;finished=false;score=0;panel.style.display="block";$("#gameTitle").textContent=names[id];ui.innerHTML="";say("در حال آماده‌سازی محیط سه‌بعدی...");
+ if(!renderer){
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x10152e);scene.fog=new THREE.Fog(0x10152e,17,36);
+  camera=new THREE.PerspectiveCamera(55,1,.1,100);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.append(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xbddcff,0x292044,2));
+  let light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(6,12,8);light.castShadow=true;scene.add(light);
+  orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.enabled=false;
+  renderer.domElement.addEventListener("pointerdown",onPick);
+  renderer.domElement.addEventListener("pointermove",onMove);
+  renderer.domElement.addEventListener("contextmenu",e=>e.preventDefault());
+  window.addEventListener("resize",resize);
  }
- function check(){
-  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  const win=wins.find(a=>cells[a[0]]&&a.every(i=>cells[i]===cells[a[0]]));
-  if(win){ended=true;msg.textContent="برنده: "+cells[win[0]];if(cells[win[0]]==="X")updateScore(1)}
-  else if(cells.every(Boolean)){ended=true;msg.textContent="مساوی!"}
- }
- cells.forEach((_,i)=>{
-  let b=btn("",()=>{
-   if(ended||cells[i])return;
-   cells[i]=turn;b.textContent=turn;check();
-   turn=turn==="X"?"O":"X";if(!ended)msg.textContent="نوبت "+turn;
-  });
-  b.style.height="65px";b.style.fontSize="25px";grid.append(b);
- });
- box.append(grid,msg,btn("شروع دوباره",start));
+ clearScene();camera.position.set(7,8,10);orbit.target.set(0,0,0);orbit.enabled=id==="world";orbit.update();resize();
+ pick=()=>{};move=()=>{};update=()=>{};
+ startMode(id);
+ cancelAnimationFrame(raf);animate();
 }
-
-// 5 - TARGET
-function targetGame(){
- let hits=0,active=true;
- const board=document.createElement("div");
- board.style.cssText="height:260px;position:relative;background:#090719;border-radius:15px";
- const target=btn("🎯",()=>{
-  hits++;updateScore(hits);move();
- });
- target.style.cssText="position:absolute;font-size:35px;background:none";
- function move(){
-  target.style.left=Math.random()*80+"%";
-  target.style.top=Math.random()*75+"%";
- }
- board.append(target);box.append(board);move();
+function cleanup(){if(timer)clearInterval(timer);timer=null;cancelAnimationFrame(raf)}
+function resize(){if(!renderer)return;let w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function onPick(e){
+ if(!active)return;let r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;raycaster.setFromCamera(pointer,camera);
+ let hits=raycaster.intersectObjects(clickables,false);if(hits.length&&hits[0].object.userData.pick)hits[0].object.userData.pick(hits[0].object,e);
 }
-
-// 6 - BALLOON
-function balloonGame(){
- let count=0;
- const b=btn("🎈 بترکان!",()=>{
-  count++;b.textContent="🎈";
-  updateScore(count);
- });
- b.style.fontSize="45px";box.append(b);
+function onMove(e){let r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;move(e)}
+function animate(){raf=requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(orbit.enabled)orbit.update();update(dt);renderer.render(scene,camera)}
+function record(id,n){let old=+(localStorage.getItem("amtr-"+id)||0);if(n>old){localStorage.setItem("amtr-"+id,n);let el=$("#r-"+id);if(el)el.textContent=n}}
+function end(text,id=active){if(finished)return;finished=true;if(timer){clearInterval(timer);timer=null}say(text);record(id,score)}
+const names={memory:"🧠 حافظه سه‌بعدی",reaction:"⚡ سرعت واکنش",guess:"🔢 حدس عدد",ttt:"❌ دوز سه‌بعدی",target:"🎯 نشانه‌گیری",balloon:"🎈 بادکنک سه‌بعدی",dodge:"☄️ جاخالی",pong:"🏓 پینگ پنگ سه‌بعدی",breakout:"🧱 شکستن بلوک‌ها",snake:"🐍 مار سه‌بعدی",world:"🌍 دنیای بلوکی"};
+function startMode(id){
+ if(id==="memory")memory();
+ if(id==="reaction")reaction();
+ if(id==="guess")guess();
+ if(id==="ttt")ttt();
+ if(id==="target")target();
+ if(id==="balloon")balloons();
+ if(id==="dodge")dodge();
+ if(id==="pong")pong();
+ if(id==="breakout")breakout();
+ if(id==="snake")snake();
+ if(id==="world")world();
 }
-
-// 7 - DODGE
-function dodgeGame(){
- let x=50,obstacles=[],alive=true,frame=0;
- const c=document.createElement("canvas");c.width=320;c.height=300;box.append(c);
- const ctx=c.getContext("2d");
- function key(e){
-  if(e.key==="ArrowLeft")x=Math.max(5,x-8);
-  if(e.key==="ArrowRight")x=Math.min(95,x+8);
- }
- document.addEventListener("keydown",key);
- function draw(){
-  if(!alive)return;
-  ctx.clearRect(0,0,320,300);
-  ctx.fillStyle="#27d7ff";ctx.fillRect(x*3-8,260,16,20);
-  if(frame++%30===0)obstacles.push({x:Math.random()*300,y:0});
-  obstacles.forEach(o=>{o.y+=3;ctx.fillStyle="#ff4fc8";ctx.fillRect(o.x,o.y,18,18)});
-  obstacles=obstacles.filter(o=>o.y<300);
-  if(obstacles.some(o=>o.y>245&&Math.abs(o.x-x*3)<18)){
-   alive=false;ctx.fillStyle="white";ctx.fillText("پایان بازی!",120,150);return;
-  }
-  updateScore(Math.floor(frame/10));requestAnimationFrame(draw);
- }
- draw();cleanup=()=>{alive=false;document.removeEventListener("keydown",key)};
+function memory(){
+ floor(9);camera.position.set(0,8,9);
+ let icons=["🍎","🚀","🎮","🐱","⚽","🌟"],deck=[...icons,...icons].sort(()=>Math.random()-.5),opened=[],matched=0,moves=0;
+ deck.forEach((v,i)=>{let x=(i%4-1.5)*1.8,z=(Math.floor(i/4)-1)*2;let tile=cube(x,.25,z,"purple",o=>{if(finished||opened.includes(o)||o.userData.done||opened.length===2)return;o.material=mats.gold;o.userData.face=v;opened.push(o);if(opened.length===2){moves++;if(opened[0].userData.face===opened[1].userData.face){opened.forEach(a=>a.userData.done=true);opened=[];matched++;say(`جفت‌ها: ${matched} از ۶ | حرکت‌ها: ${moves}`);if(matched===6)end("آفرین! همه کارت‌ها را پیدا کردی.", "memory")}else{let pair=[...opened];setTimeout(()=>{if(active!=="memory")return;pair.forEach(a=>{a.material=mats.purple;a.userData.face=""});opened=[]},850)}}});tile.userData.face="";});
+ say("روی مکعب‌ها کلیک کن و جفت‌های مشابه را پیدا کن.");
 }
-
-// CANVAS HELPER
-function makeCanvas(w,h){
- const c=document.createElement("canvas");c.width=w;c.height=h;box.append(c);
- return c.getContext("2d");
+function reaction(){
+ floor(8);camera.position.set(0,5,8);let target=ball(0,1,0,"pink",o=>{if(finished)return;if(!target.userData.ready){say("هنوز نه! صبر کن تا هدف روشن شود.");return}let ms=Date.now()-target.userData.time;score=Math.max(1,1000-ms);end(`زمان واکنش تو ${ms} میلی‌ثانیه بود!`)});target.scale.setScalar(.01);
+ say("وقتی هدف ظاهر شد سریع روی آن کلیک کن.");
+ let delay=1500+Math.random()*2500;setTimeout(()=>{if(active!=="reaction"||finished)return;target.scale.setScalar(1.5);target.material=mats.green;target.userData.ready=true;target.userData.time=Date.now();say("الان کلیک کن!")},delay);
 }
-
-// 8 - 3D-STYLE PONG
-function pongGame(){
- const ctx=makeCanvas(600,400),w=600,h=400;
- let ball={x:.5,y:.5,vx:.006,vy:.009};
- let player=.5,ai=.5,ps=0,as=0,alive=true,raf;
- const keys={};
- function down(e){keys[e.key]=true}
- function up(e){keys[e.key]=false}
- function pointer(e){
-  const r=ctx.canvas.getBoundingClientRect();
-  player=Math.max(.1,Math.min(.9,.5+((e.clientX-r.left)*w/r.width-300)/540));
- }
- document.addEventListener("keydown",down);
- document.addEventListener("keyup",up);
- ctx.canvas.addEventListener("pointermove",pointer);
- function reset(){ball={x:.5,y:.5,vx:(Math.random()>.5?1:-1)*.006,vy:Math.random()>.5?.009:-.009}}
- function project(x,y){
-  let half=200+y*70;
-  return {x:300+(x-.5)*2*half,y:65+y*275};
- }
- function paddle(x,y,color){
-  let p=project(x,y),l=project(x-.095,y),r=project(x+.095,y);
-  ctx.shadowColor=color;ctx.shadowBlur=18;ctx.fillStyle=color;
-  ctx.beginPath();ctx.moveTo(l.x,p.y);ctx.lineTo(r.x,p.y);
-  ctx.lineTo(r.x,p.y+14);ctx.lineTo(l.x,p.y+14);ctx.closePath();ctx.fill();
-  ctx.shadowBlur=0;
- }
- function draw(){
-  if(!alive)return;
-  if(keys.ArrowLeft)player-=.012;
-  if(keys.ArrowRight)player+=.012;
-  player=Math.max(.1,Math.min(.9,player));
-  ai+=(ball.x-ai)*.055;
-  ball.x+=ball.vx;ball.y+=ball.vy;
-  if(ball.x<.03||ball.x>.97)ball.vx*=-1;
-  if(ball.y>.91&&ball.vy>0&&Math.abs(ball.x-player)<.095){
-   ball.vy=-Math.abs(ball.vy)*1.04;ball.vx+=(ball.x-player)*.025;
-  }
-  if(ball.y<.09&&ball.vy<0&&Math.abs(ball.x-ai)<.095){
-   ball.vy=Math.abs(ball.vy)*1.04;ball.vx+=(ball.x-ai)*.02;
-  }
-  if(ball.y>1.05){as++;if(as>=5){end("حریف برنده شد!");return}reset()}
-  if(ball.y<-.05){ps++;updateScore(ps);if(ps>=5){end("🏆 تو برنده شدی!");return}reset()}
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle="#100b2d";ctx.fillRect(0,0,w,h);
-  let a=project(0,0),b=project(1,0),c=project(1,1),d=project(0,1);
-  ctx.shadowColor="#8c45ff";ctx.shadowBlur=20;
-  ctx.fillStyle="#18245b";ctx.beginPath();
-  ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);
-  ctx.closePath();ctx.fill();ctx.strokeStyle="#36e7ff";ctx.lineWidth=3;ctx.stroke();
-  ctx.shadowBlur=0;
-  let n1=project(0,.5),n2=project(1,.5);
-  ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(n1.x,n1.y);ctx.lineTo(n2.x,n2.y);ctx.stroke();
-  paddle(ai,.06,"#ff4fc8");paddle(player,.91,"#27d7ff");
-  let p=project(ball.x,ball.y);
-  ctx.shadowColor="#ffe66d";ctx.shadowBlur=25;ctx.fillStyle="#fff16c";
-  ctx.beginPath();ctx.arc(p.x,p.y,8+ball.y*4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-  ctx.textAlign="center";ctx.font="bold 25px Arial";ctx.fillStyle="white";
-  ctx.fillText(ps+" : "+as,300,35);
-  raf=requestAnimationFrame(draw);
- }
- function end(message){
-  alive=false;cancelAnimationFrame(raf);
-  ctx.fillStyle="white";ctx.textAlign="center";ctx.font="bold 27px Arial";
-  ctx.fillText(message,300,200);
-  box.append(btn("بازی دوباره",()=>showGame("pong")));
- }
- draw();
- cleanup=()=>{
-  alive=false;cancelAnimationFrame(raf);
-  document.removeEventListener("keydown",down);
-  document.removeEventListener("keyup",up);
-  ctx.canvas.removeEventListener("pointermove",pointer);
- };
+function guess(){
+ floor(7);camera.position.set(0,5,8);let secret=1+Math.floor(Math.random()*100),tries=0;
+ say("یک عدد بین ۱ تا ۱۰۰ حدس بزن.");
+ ui.innerHTML='<input id="guessNumber" type="number" min="1" max="100" placeholder="عدد"><button class="action" id="guessCheck">بررسی حدس</button>';
+ $("#guessCheck").onclick=()=>{let n=Number($("#guessNumber").value);if(n<1||n>100)return say("عدد باید بین ۱ تا ۱۰۰ باشد.");tries++;if(n===secret){score=Math.max(1,101-tries);end(`درست گفتی! با ${tries} تلاش برنده شدی.`)}else say(n<secret?"عدد بزرگ‌تری انتخاب کن.":"عدد کوچک‌تری انتخاب کن.")};
+ for(let i=0;i<5;i++)ball((i-2)*1.2,.7,-1,"purple",()=>{});
 }
-
-// 9 - BREAKOUT
-function breakoutGame(){
- const ctx=makeCanvas(600,400);
- let x=300,y=300,vx=3,vy=-4,p=250,alive=true;
- let bricks=Array.from({length:35},(_,i)=>({x:10+(i%7)*83,y:25+Math.floor(i/7)*27,on:true}));
- function move(e){let r=ctx.canvas.getBoundingClientRect();p=(e.clientX-r.left)*600/r.width-45}
- ctx.canvas.addEventListener("pointermove",move);
- function draw(){
-  if(!alive)return;
-  ctx.clearRect(0,0,600,400);
-  bricks.forEach(b=>{
-   if(b.on){
-    ctx.fillStyle="#9b5cff";ctx.fillRect(b.x,b.y,70,17);
-    if(x>b.x&&x<b.x+70&&y>b.y&&y<b.y+17){b.on=false;vy=-vy;updateScore(score+1)}
-   }
-  });
-  ctx.fillStyle="#27d7ff";ctx.fillRect(p,370,90,12);
-  ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();
-  x+=vx;y+=vy;if(x<8||x>592)vx=-vx;if(y<8)vy=-vy;
-  if(y>358&&x>p&&x<p+90)vy=-Math.abs(vy);
-  if(y>400){alive=false;ctx.fillText("پایان بازی",260,210);return}
-  if(bricks.every(b=>!b.on)){alive=false;ctx.fillText("برنده شدی!",260,210);return}
-  requestAnimationFrame(draw);
- }
- draw();cleanup=()=>{alive=false;ctx.canvas.removeEventListener("pointermove",move)};
+function ttt(){
+ floor(7);camera.position.set(0,7,8);let board=Array(9).fill(""),turn="X",wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ for(let i=0;i<9;i++){let x=(i%3-1)*1.8,z=(Math.floor(i/3)-1)*1.8;cube(x,.15,z,"stone",o=>{if(finished||board[i])return;board[i]=turn;if(turn==="X"){let m=ball(x,.8,z,"cyan");m.scale.set(.55,.55,.55)}else{let m=cube(x,.8,z,"pink",null,.9,.16,.16);let m2=cube(x,.8,z,"pink",null,.16,.9,.16);m2.rotation.y=Math.PI/4;m.rotation.y=-Math.PI/4}let win=wins.some(w=>w.every(k=>board[k]===turn));if(win){score=turn==="X"?1:0;end(turn+" برنده شد!")}else if(board.every(Boolean))end("بازی مساوی شد!");else{turn=turn==="X"?"O":"X";say("نوبت "+turn)}})}
+ say("روی خانه‌ها کلیک کن. بازیکن اول X است.");
 }
-
-// 10 - SNAKE
-function snakeGame(){
- const ctx=makeCanvas(400,400);
- let snake=[{x:10,y:10}],dir={x:1,y:0};
- let food={x:15,y:15},alive=true;
- function key(e){
-  if(e.key==="ArrowUp"&&dir.y!==1)dir={x:0,y:-1};
-  if(e.key==="ArrowDown"&&dir.y!==-1)dir={x:0,y:1};
-  if(e.key==="ArrowLeft"&&dir.x!==1)dir={x:-1,y:0};
-  if(e.key==="ArrowRight"&&dir.x!==-1)dir={x:1,y:0};
- }
- document.addEventListener("keydown",key);
- let timer=setInterval(()=>{
-  if(!alive)return;
-  let head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
-  if(head.x<0||head.x>=20||head.y<0||head.y>=20||
-   snake.some(s=>s.x===head.x&&s.y===head.y)){alive=false;return}
-  snake.unshift(head);
-  if(head.x===food.x&&head.y===food.y){
-   updateScore(snake.length-1);
-   food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
-  }else snake.pop();
-  ctx.clearRect(0,0,400,400);
-  ctx.fillStyle="#27d7ff";snake.forEach(s=>ctx.fillRect(s.x*20,s.y*20,18,18));
-  ctx.fillStyle="#ff4fc8";ctx.fillRect(food.x*20,food.y*20,18,18);
- },140);
- cleanup=()=>{alive=false;clearInterval(timer);document.removeEventListener("keydown",key)};
+function target(){
+ floor(10);camera.position.set(0,7,11);let time=20;
+ function spawn(){if(finished)return;let x=(Math.random()-.5)*7,z=(Math.random()-.5)*5;ball(x,1+Math.random()*2,z,"pink",o=>{if(finished)return;score++;say("امتیاز: "+score+" | زمان: "+time);scene.remove(o);clickables=clickables.filter(v=>v!==o);spawn()})}
+ for(let i=0;i<4;i++)spawn();timer=setInterval(()=>{time--;if(time<=0)end("زمان تمام شد! امتیاز: "+score);else say("امتیاز: "+score+" | زمان: "+time)},1000);
 }
-
-// 11 - BLOCK WORLD 3D
-function worldGame(){
- box.innerHTML=`
- <p class="help">برای چرخاندن دنیا، با ماوس یا انگشت بکش. برای اضافه کردن بلوک روی زمین کلیک کن؛ برای حذف بلوک، دکمهٔ حذف را انتخاب کن.</p>
- <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px">
-  <button class="game-button" id="addBlock">🧱 گذاشتن بلوک</button>
-  <button class="game-button" id="removeBlock">⛏️ برداشتن بلوک</button>
-  <button class="game-button" id="grassBlock">🌱 چمن</button>
-  <button class="game-button" id="stoneBlock">🪨 سنگ</button>
-  <button class="game-button" id="woodBlock">🪵 چوب</button>
- </div>
- <div id="worldCanvas"></div>
- <p class="help">چرخش دوربین: کشیدن صفحه | بزرگ‌نمایی: چرخ ماوس یا دو انگشت</p>
- `;
- const host=document.getElementById("worldCanvas");
- const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x87ceeb);
- scene.fog=new THREE.Fog(0x87ceeb,15,35);
- const camera=new THREE.PerspectiveCamera(60,host.clientWidth/440,.1,100);
- camera.position.set(11,12,15);
- const renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setSize(host.clientWidth,440);
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;
- host.appendChild(renderer.domElement);
- const controls=new OrbitControls(camera,renderer.domElement);
- controls.target.set(0,0,0);controls.enableDamping=true;
- controls.maxPolarAngle=Math.PI/2.05;
- scene.add(new THREE.HemisphereLight(0xffffff,0x596b42,2));
- const sun=new THREE.DirectionalLight(0xffffff,2);
- sun.position.set(8,15,10);sun.castShadow=true;scene.add(sun);
- const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(30,30),
-  new THREE.MeshStandardMaterial({color:0x4c9b42})
- );
- ground.rotation.x=-Math.PI/2;ground.position.y=-.55;ground.receiveShadow=true;scene.add(ground);
- const grid=new THREE.GridHelper(20,20,0x244d22,0x6bbd54);
- grid.position.y=-.53;scene.add(grid);
-
- const geometry=new THREE.BoxGeometry(1,1,1);
- const materials={
-  grass:new THREE.MeshStandardMaterial({color:0x58b947}),
-  stone:new THREE.MeshStandardMaterial({color:0x888888}),
-  wood:new THREE.MeshStandardMaterial({color:0x98602d})
- };
- let selected="grass",mode="add",blocks=[];
- function add(x,y,z,type="grass"){
-  const cube=new THREE.Mesh(geometry,materials[type]);
-  cube.position.set(x,y,z);cube.castShadow=true;cube.receiveShadow=true;
-  cube.userData.block=true;cube.userData.type=type;
-  scene.add(cube);blocks.push(cube);
- }
- // سکوی اولیه
- for(let x=-3;x<=3;x++)for(let z=-3;z<=3;z++)add(x,0,z,"grass");
- // چند درخت مکعبی
- function tree(x,z){
-  for(let y=1;y<=3;y++)add(x,y,z,"wood");
-  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)
-   for(let dy=3;dy<=4;dy++)add(x+dx,dy,z+dz,"grass");
- }
- tree(-2,-2);tree(3,2);
-
- const raycaster=new THREE.Raycaster();
- const pointer=new THREE.Vector2();
- let outline=new THREE.Mesh(
-  new THREE.BoxGeometry(1.02,1.02,1.02),
-  new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true})
- );
- scene.add(outline);
- function hit(e){
-  const r=renderer.domElement.getBoundingClientRect();
-  pointer.x=((e.clientX-r.left)/r.width)*2-1;
-  pointer.y=-((e.clientY-r.top)/r.height)*2+1;
-  raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects(blocks);
-  if(hits.length){
-   const h=hits[0];
-   outline.position.copy(h.object.position);
-   if(mode==="remove"){
-    scene.remove(h.object);
-    blocks=blocks.filter(b=>b!==h.object);
-    updateScore(score+1);
-   }else{
-    const p=h.object.position.clone().add(h.face.normal);
-    if(!blocks.some(b=>b.position.equals(p))){
-     add(p.x,p.y,p.z,selected);updateScore(score+1);
-    }
-   }
-  }else{
-   outline.position.set(0,-100,0);
-  }
- }
- function click(e){
-  if(e.button!==0)return;
-  const r=renderer.domElement.getBoundingClientRect();
-  pointer.x=((e.clientX-r.left)/r.width)*2-1;
-  pointer.y=-((e.clientY-r.top)/r.height)*2+1;
-  raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects(blocks);
-  if(!hits.length)return;
-  const h=hits[0];
-  if(mode==="remove"){
-   scene.remove(h.object);blocks=blocks.filter(b=>b!==h.object);updateScore(score+1);
-  }else{
-   const p=h.object.position.clone().add(h.face.normal);
-   if(!blocks.some(b=>b.position.equals(p))){
-    add(p.x,p.y,p.z,selected);updateScore(score+1);
-   }
-  }
- }
- renderer.domElement.addEventListener("pointermove",hit);
- renderer.domElement.addEventListener("pointerdown",click);
- document.getElementById("addBlock").onclick=()=>mode="add";
- document.getElementById("removeBlock").onclick=()=>mode="remove";
- document.getElementById("grassBlock").onclick=()=>{selected="grass";mode="add"};
- document.getElementById("stoneBlock").onclick=()=>{selected="stone";mode="add"};
- document.getElementById("woodBlock").onclick=()=>{selected="wood";mode="add"};
-
- let active=true;
- function animate(){
-  if(!active)return;
-  controls.update();renderer.render(scene,camera);
-  requestAnimationFrame(animate);
- }
- animate();
- const resize=()=>{
-  if(!active)return;
-  camera.aspect=host.clientWidth/440;
-  camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,440);
- };
- window.addEventListener("resize",resize);
- cleanup=()=>{
-  active=false;controls.dispose();renderer.dispose();
-  renderer.domElement.removeEventListener("pointermove",hit);
-  renderer.domElement.removeEventListener("pointerdown",click);
-  window.removeEventListener("resize",resize);
-  scene.traverse(o=>{if(o.geometry)o.geometry.dispose()});
- };
+function balloons(){
+ floor(10);camera.position.set(0,7,11);let time=20;
+ function spawn(){if(finished)return;let b=ball((Math.random()-.5)*8,1+Math.random()*2,(Math.random()-.5)*5,"pink",o=>{if(finished)return;score++;say("بادکنک‌ها: "+score+" | زمان: "+time);scene.remove(o);clickables=clickables.filter(v=>v!==o);spawn()});b.userData.float=true}
+ for(let i=0;i<5;i++)spawn();timer=setInterval(()=>{time--;if(time<=0)end("پایان بازی! امتیاز: "+score);else say("امتیاز: "+score+" | زمان: "+time)},1000);
+ update=dt=>objects.forEach(o=>{if(o.userData.float)o.position.y+=Math.sin(Date.now()*.002+o.position.x)*dt*.6});
 }
-
-renderCards();
+function dodge(){
+ floor(10);camera.position.set(0,8,12);let player=cube(0,.5,3,"cyan",null,.9,.9,.9),obstacles=[],time=0,keys={};
+ function keydown(e){keys[e.key]=true}function keyup(e){keys[e.key]=false}
+ window.addEventListener("keydown",keydown);window.addEventListener("keyup",keyup);cleanup; 
+ let oldCleanup=cleanup; // بازی با کلیدهای جهت‌نما کنترل می‌شود
+ timer=setInterval(()=>{if(finished)return;let o=cube((Math.random()-.5)*7,.5,-6,"pink",null,.9,.9,.9);obstacles.push(o)},850);
+ update=dt=>{time+=dt;if(keys.ArrowLeft||keys.a)player.position.x-=dt*5;if(keys.ArrowRight||keys.d)player.position.x+=dt*5;player.position.x=THREE.MathUtils.clamp(player.position.x,-4,4);obstacles.forEach(o=>{o.position.z+=dt*5;if(Math.abs(o.position.z-player.position.z)<.8&&Math.abs(o.position.x-player.position.x)<.8)end("برخورد کردی! زمان بقا: "+Math.floor(time)+" ثانیه.")});obstacles=obstacles.filter(o=>{if(o.position.z>6){scene.remove(o);return false}return true});score=Math.floor(time*10);if(!finished)say("زمان بقا: "+time.toFixed(1)+" ثانیه | با کلیدهای چپ و راست حرکت کن.")};
+ renderer.domElement.addEventListener("pointermove",e=>{if(active!=="dodge")return;let r=renderer.domElement.getBoundingClientRect();player.position.x=THREE.MathUtils.clamp(((e.clientX-r.left)/r.width-.5)*8,-4,4)});
+}
+function pong(){
+ floor(12);camera.position.set(0,8,12);let paddle=cube(0,.5,4,"cyan",null,2,.4,.5),enemy=cube(0,.5,-4,"pink",null,2,.4,.5),b=ball(0,.7,0,"gold",null,.35);let vx=3, vz=4;
+ renderer.domElement.addEventListener("pointermove",e=>{if(active!=="pong")return;let r=renderer.domElement.getBoundingClientRect();paddle.position.x=THREE.MathUtils.clamp(((e.clientX-r.left)/r.width-.5)*9,-4,4)});
+ update=dt=>{b.position.x+=vx*dt;b.position.z+=vz*dt;enemy.position.x+=(b.position.x-enemy.position.x)*dt*1.5;if(Math.abs(b.position.x)>5)vx*=-1;if(b.position.z>3.5&&Math.abs(b.position.x-paddle.position.x)<1.5)vz=-Math.abs(vz);if(b.position.z< -3.5&&Math.abs(b.position.x-enemy.position.x)<1.5)vz=Math.abs(vz);if(b.position.z>6){end("حریف امتیاز گرفت! امتیاز تو: "+score);return}if(b.position.z< -6){score++;b.position.set(0,.7,0);vz=4;say("امتیاز: "+score)}};
+ say("با حرکت ماوس یا انگشت، راکت آبی را جابه‌جا کن.");
+}
+function breakout(){
+ floor(12);camera.position.set(0,9,12);let paddle=cube(0,.45,4,"cyan",null,2,.35,.55),b=ball(0,.7,2,"gold",null,.3),bricks=[],vx=3,vz=-4;
+ for(let row=0;row<3;row++)for(let col=0;col<7;col++){let x=(col-3)*1.45,z=-3-row*.9;let brick=cube(x,.5,z,["pink","purple","green"][row],o=>{if(!o.userData.dead){o.userData.dead=true;scene.remove(o);clickables=clickables.filter(v=>v!==o);score++;say("امتیاز: "+score);if(bricks.every(v=>v.userData.dead))end("همه بلوک‌ها شکسته شدند!")} });bricks.push(brick)}
+ renderer.domElement.addEventListener("pointermove",e=>{if(active!=="breakout")return;let r=renderer.domElement.getBoundingClientRect();paddle.position.x=THREE.MathUtils.clamp(((e.clientX-r.left)/r.width-.5)*9,-4,4)});
+ update=dt=>{b.position.x+=vx*dt;b.position.z+=vz*dt;if(Math.abs(b.position.x)>5)vx*=-1;if(b.position.z< -5)vz=Math.abs(vz);if(b.position.z>3.5&&Math.abs(b.position.x-paddle.position.x)<1.3)vz=-Math.abs(vz);if(b.position.z>6)end("توپ افتاد! امتیاز: "+score);bricks.forEach(o=>{if(!o.userData.dead&&Math.abs(b.position.x-o.position.x)<.8&&Math.abs(b.position.z-o.position.z)<.6){o.userData.pick(o);vz=Math.abs(vz)}})};
+ say("با ماوس راکت را حرکت بده و بلوک‌ها را بشکن.");
+}
+function snake(){
+ floor(12);camera.position.set(0,10,12);let body=[{x:0,z:0},{x:-1,z:0},{x:-2,z:0}],dir={x:1,z:0},food={x:2,z:2},parts=[];
+ function draw(){parts.forEach(o=>scene.remove(o));parts=[];body.forEach((p,i)=>parts.push(cube(p.x,.4,p.z,i?"green":"cyan")));let f=ball(food.x,.6,food.z,"gold");parts.push(f)}
+ function newFood(){food={x:Math.floor(Math.random()*9)-4,z:Math.floor(Math.random()*9)-4}}
+ function key(e){let d={ArrowUp:{x:0,z:-1},ArrowDown:{x:0,z:1},ArrowLeft:{x:-1,z:0},ArrowRight:{x:1,z:0}}[e.key];if(d&&!(d.x===-dir.x&&d.z===-dir.z))dir=d}
+ window.addEventListener("keydown",key);
+ timer=setInterval(()=>{if(finished)return;let h={x:body[0].x+dir.x,z:body[0].z+dir.z};if(Math.abs(h.x)>5||Math.abs(h.z)>5||body.some(p=>p.x===h.x&&p.z===h.z)){end("مار به خودش یا دیوار خورد! امتیاز: "+score);return}body.unshift(h);if(h.x===food.x&&h.z===food.z){score++;newFood()}else body.pop();draw();say("امتیاز: "+score+" | با کلیدهای جهت‌نما حرکت کن.")},450);draw();
+}
+function world(){
+ floor(12);camera.position.set(9,10,12);orbit.enabled=true;orbit.target.set(0,0,0);orbit.update();
+ for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++)cube(x,0,z,"grass",null);
+ let selected="grass";
+ ui.innerHTML='<button class="action" data-m="grass">🌿 چمن</button> <button class="action" data-m="stone">🪨 سنگ</button> <button class="action" data-m="wood">🪵 چوب</button> <button class="action" data-m="gold">🟨 طلا</button>';
+ ui.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{selected=b.dataset.m;say("بلوک انتخاب‌شده: "+selected)});
+ pick=(o,e)=>{if(e.button===2){scene.remove(o);clickables=clickables.filter(v=>v!==o);return}let p=o.position.clone();p.y+=1;let exists=objects.some(v=>v.position.distanceTo(p)<.1);if(!exists){cube(Math.round(p.x),Math.round(p.y),Math.round(p.z),selected);score++;say("بلوک ساخته‌شده: "+score)}};
+ // زمین و بلوک‌ها برای ساخت‌وساز قابل انتخاب هستند
+ clickables=objects.filter(o=>o.geometry===boxGeo);
+ say("برای ساخت روی بلوک‌ها کلیک کن؛ برای چرخاندن دوربین، ماوس را بکش. کلیک راست بلوک را حذف می‌کند.");
+}
+document.querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>{setup(b.dataset.id);panel.scrollIntoView({behavior:"smooth"})}));
+$("#close").onclick=()=>{cleanup();active="";panel.style.display="none";orbit.enabled=false};
+for(const id of Object.keys(names)){let el=$("#r-"+id);if(el)el.textContent=localStorage.getItem("amtr-"+id)||"۰"}
 </script>
 </body>
 </html>

@@ -1,320 +1,376 @@
-<index.html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GameZone | دنیای بازی‌ها</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090719">
+<title>GameZone | دنیای بازی</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
-:root{--bg:#090d1b;--panel:#121a2e;--muted:#aab5cf;--text:#f4f7ff;--a:#7c5cff;--b:#21d4c2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#202454 0,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
-header{max-width:1120px;margin:auto;padding:22px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;flex-direction:column;gap:2px}.logo{font-size:25px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--b)}.creator{font-size:11px;color:var(--muted);letter-spacing:.2px}nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:white}
-.hero{max-width:1120px;margin:28px auto 34px;padding:35px 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.25;margin:0 0 15px}.hero h1 em{font-style:normal;color:var(--b)}.hero p{color:var(--muted);max-width:570px;line-height:2}
-.btn{border:0;border-radius:13px;padding:12px 20px;background:linear-gradient(110deg,var(--a),#4e8dff);color:white;font:700 14px Vazirmatn;cursor:pointer;text-decoration:none;display:inline-block}
-.hero-art{min-height:230px;border:1px solid #ffffff18;border-radius:28px;background:linear-gradient(135deg,#25215c,#123c55);display:grid;place-items:center;font-size:100px;box-shadow:0 20px 70px #0005}
-main{max-width:1120px;margin:auto;padding:0 22px 60px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0}.section-head h2{font-size:22px;margin:0}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}.chip{border:1px solid #ffffff20;background:#11182a;color:var(--muted);padding:8px 14px;border-radius:30px;font:600 13px Vazirmatn;cursor:pointer}.chip.active,.chip:hover{background:#332b70;color:white;border-color:#7463ff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:linear-gradient(160deg,#17223b,#101729);border:1px solid #ffffff12;border-radius:19px;padding:17px;min-height:180px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#7565ff88}.emoji{font-size:36px}.card h3{margin:8px 0 3px}.card p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-block;margin-top:13px;color:#9beee4;font-size:12px}
-.play-area{margin-top:42px;background:#11182a;border:1px solid #ffffff17;border-radius:24px;padding:22px}.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.game-tabs button{background:#202a43;color:#dbe4ff;border:0;border-radius:10px;padding:9px 13px;font:600 13px Vazirmatn;cursor:pointer}.game-tabs button.active{background:#5948bd}
-.gamebox{background:#0b1120;border-radius:17px;padding:22px;min-height:190px;text-align:center}.gamebox h3{margin-top:0}.gamebox input{max-width:170px;padding:10px;border-radius:9px;border:1px solid #526080;background:#18233a;color:white;font:16px Vazirmatn;text-align:center}.gamebox button{margin:7px}.muted{color:var(--muted);font-size:13px}.cards{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;max-width:400px;margin:15px auto}.memory{width:62px;height:62px;background:#27345a;border:1px solid #53628c;border-radius:12px;color:white;font-size:25px;cursor:pointer}.memory.done{background:#15584f}.ttt{display:grid;grid-template-columns:repeat(3,65px);gap:6px;justify-content:center;margin:15px}.ttt button{height:65px;background:#202d4b;color:white;border:0;border-radius:10px;font-size:25px;cursor:pointer}
-footer{text-align:center;color:#71809f;padding:25px;border-top:1px solid #ffffff12;font-size:13px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{min-height:160px;font-size:75px}nav{gap:12px}}@media(max-width:500px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.hero{margin-top:5px}}
- 
-/* GAMEZONE GALAXY + FIRE THEME */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
 
-body {
-  background:
-    radial-gradient(circle at 15% 15%, #40116b 0%, transparent 35%),
-    radial-gradient(circle at 85% 80%, #6b1726 0%, transparent 35%),
-    linear-gradient(135deg, #08051c, #160b2c, #250b20);
-  color: #ffffff;
+:root {
+  --bg:#090719;
+  --panel:#15112b;
+  --purple:#9b5cff;
+  --blue:#27d7ff;
+  --pink:#ff4fc8;
+  --text:#f7f3ff;
 }
-
-header {
-  background: linear-gradient(120deg, #210b45, #65152d);
-  border: 1px solid #ff793d;
-  box-shadow: 0 0 18px #ff4d3044;
-  border-radius: 18px;
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(ellipse at top,#21134a,var(--bg) 60%);
+  color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;
 }
-
-.hero {
-  background: linear-gradient(120deg, #32105c, #761b32, #180b35);
-  border: 1px solid #ff793d;
-  box-shadow: 0 0 22px #ff552c55;
-  border-radius: 20px;
+header{
+  min-height:380px;padding:45px 18px 55px;text-align:center;
+  background:linear-gradient(130deg,#160d37dd,#080719ee),
+  url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600') center/cover;
+  border-bottom:2px solid #9b5cff55;
 }
-
-.card {
-  background: linear-gradient(145deg, #24113d, #35132e);
-  border: 1px solid #a34a68;
-  border-radius: 15px;
-  transition: .25s;
+.logo{font-size:clamp(42px,8vw,82px);font-weight:900;letter-spacing:3px;
+  color:#fff;text-shadow:0 0 12px var(--purple),0 0 35px var(--blue)}
+.creator{font-size:clamp(25px,5vw,43px);font-weight:900;color:#27d7ff;
+  text-shadow:0 0 18px #27d7ff;margin:8px}
+header p{color:#ddd3ff;font-size:17px}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+nav a,.main-btn{
+  color:white;text-decoration:none;padding:12px 22px;border-radius:30px;
+  background:linear-gradient(100deg,#7c3cff,#168bff);
+  border:1px solid #ffffff44;cursor:pointer;font:inherit;
+  box-shadow:0 0 18px #8b4cff55;transition:.25s
 }
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px #ff642f88;
-  border-color: #ff793d;
+nav a:hover,.main-btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #27d7ff}
+.container{width:min(1150px,94%);margin:35px auto}
+.section-title{text-align:center;font-size:28px;color:#c7a6ff;margin:35px 0}
+.games{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px
 }
-
-button {
-  background: linear-gradient(120deg, #7022b8, #e34b24);
-  color: white;
-  border: 1px solid #ffad68;
-  border-radius: 12px;
-  cursor: pointer;
+.card{
+  overflow:hidden;background:var(--panel);border:1px solid #ffffff19;
+  border-radius:20px;transition:.3s;box-shadow:0 8px 25px #0005
 }
-
-button:hover {
-  box-shadow: 0 0 15px #ff642f;
-  transform: scale(1.03);
+.card:hover{transform:translateY(-8px);border-color:var(--blue);
+  box-shadow:0 0 24px #6d43ff66}
+.cover{height:150px;display:grid;place-items:center;position:relative;
+  background-size:cover;background-position:center}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090719bb,transparent)}
+.cover span{font-size:76px;z-index:1;filter:drop-shadow(0 0 15px #fff)}
+.card-content{padding:15px}
+.card h3{margin:0 0 7px;font-size:20px}
+.card p{color:#c3b9dd;font-size:13px;min-height:36px}
+.record{color:#ffd86b;font-size:13px;margin:10px 0}
+.play{
+  width:100%;border:0;border-radius:12px;padding:11px;color:white;
+  background:linear-gradient(100deg,#853cff,#168bff);
+  font:inherit;font-weight:bold;cursor:pointer
 }
-
-h1, h2, h3 {
-  color: #ffb36b;
-  text-shadow: 0 0 12px #ff552c88;
+#playArea{
+  display:none;margin-top:30px;padding:22px;border-radius:20px;
+  background:linear-gradient(145deg,#1d1740,#100d23);
+  border:1px solid #9b5cff88;box-shadow:0 0 25px #743aff44;
+  text-align:center
 }
-
-input {
-  background: #160d2b;
-  color: white;
-  border: 1px solid #a34a68;
-  border-radius: 8px;
+#playArea h2{color:#c5a5ff}
+#gamebox{min-height:190px;padding:12px}
+#gamebox button{font:inherit;cursor:pointer}
+.game-button{
+  background:#7541db;color:white;border:0;padding:10px 18px;
+  border-radius:10px;margin:5px
 }
-
-footer {
-  color: #ffb36b;
-  border-top: 1px solid #ff793d44;
-}
-
+canvas{max-width:100%;background:#080718;border:2px solid #9b5cff;
+  border-radius:12px;touch-action:none}
+.game-info{color:#ffd86b;margin:10px}
+input{padding:10px;border-radius:9px;border:1px solid #9b5cff;
+  background:#090719;color:white;font:inherit;max-width:100%}
+footer{text-align:center;padding:35px;color:#a99acb;border-top:1px solid #ffffff22}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">🎮 Game<span>Zone</span></div><div class="creator">سازنده: amir tr</div></div><nav><a href="#games">بازی‌ها</a><a href="#play">بازی کن</a><a href="#about">درباره سایت</a></nav></header>
-<section class="hero"><div><h1>آماده‌ای وارد <em>دنیای بازی</em> بشی؟</h1><p>اینجا می‌تونی بازی‌های فکری، سرعتی، معمایی و سرگرم‌کننده رو امتحان کنی، رکورد خودت رو بهتر کنی و حسابی خوش بگذرونی!</p><a class="btn" href="#play">شروع بازی‌ها ←</a></div><div class="hero-art" aria-label="کنترلر بازی">🕹️✨</div></section>
-<main>
-<section id="games"><div class="section-head"><h2>دسته‌بندی بازی‌ها</h2><span class="muted">یه بازی انتخاب کن!</span></div>
-<div class="filters"><button class="chip active" data-filter="all">همه</button><button class="chip" data-filter="فکری">🧠 فکری</button><button class="chip" data-filter="سرعتی">⚡ سرعتی</button><button class="chip" data-filter="معمایی">🧩 معمایی</button><button class="chip" data-filter="آرکید">🚀 آرکید</button></div>
-<div class="grid" id="catalog">
-<article class="card" data-cat="فکری"><div class="emoji">🧠</div><h3>حافظه قوی</h3><p>جفت شکل‌های یکسان رو پیدا کن.</p><span class="tag">بازی فکری</span></article>
-<article class="card" data-cat="سرعتی"><div class="emoji">⚡</div><h3>سرعت واکنش</h3><p>وقتی دکمه ظاهر شد، سریع کلیک کن!</p><span class="tag">بازی سرعتی</span></article>
-<article class="card" data-cat="معمایی"><div class="emoji">🔢</div><h3>حدس عدد</h3><p>عدد مخفی رو با راهنمایی پیدا کن.</p><span class="tag">بازی معمایی</span></article>
-<article class="card" data-cat="آرکید"><div class="emoji">⭕</div><h3>دوز</h3><p>با یک دوست سه‌تا پشت سر هم بساز.</p><span class="tag">بازی دونفره</span></article>
-<article class="card" data-cat="آرکید"><div class="emoji">🎯</div><h3>نشانه‌گیری رنگی</h3><p>هدف‌های رنگی را قبل از تمام شدن زمان لمس کن.</p><span class="tag">بازی آرکید</span></article>
-<article class="card" data-cat="سرعتی"><div class="emoji">🎈</div><h3>ترکاندن بادکنک</h3><p>بادکنک‌ها را سریع پیدا کن و امتیاز بگیر.</p><span class="tag">بازی سرعتی</span></article>
-<article class="card" data-cat="آرکید"><div class="emoji">☄️</div><h3>فرار از شهاب‌سنگ</h3><p>با کلیدها سفینه را جابه‌جا کن و جاخالی بده.</p><span class="tag">بازی آرکید</span></article>
-</div></section>
-<section class="play-area" id="play"><div class="section-head"><h2>🎯 همین‌جا بازی کن</h2><span class="muted">بدون نصب</span></div>
-<div class="game-tabs"><button class="active" data-game="memory">حافظه قوی</button><button data-game="reaction">سرعت واکنش</button><button data-game="guess">حدس عدد</button><button data-game="ttt">دوز</button><button data-game="target">🎯 نشانه‌گیری</button><button data-game="balloon">🎈 بادکنک</button><button data-game="dodge">☄️ جاخالی</button></div>
-<div class="gamebox" id="gamebox"></div></section>
-<section id="about" style="padding:30px 0 5px"><h2>درباره GameZone</h2><p class="muted" style="line-height:2">یک گوشه کوچک برای سرگرمی و رقابت دوستانه. این نسخه شامل بازی‌های ساده‌ای است که مستقیماً در مرورگر اجرا می‌شوند.</p></section>
-</main><footer>ساخته‌شده برای سرگرمی ✨ · GameZone · سازنده: amir tr</footer>
-<script>
-const box=document.getElementById('gamebox');let current='memory',secret=0,tries=0,reactTimer=null,reactStart=0,reactState='idle',opened=[],matched=[];
-function show(name){current=name;document.querySelectorAll('.game-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.game===name));
-if(name==='memory') memoryGame();if(name==='reaction') reactionGame();if(name==='guess') guessGame();if(name==='ttt') tttGame();if(name==='target') targetGame();if(name==='balloon') balloonGame();if(name==='dodge') dodgeGame();}
-function memoryGame(){let icons=['🍀','🚀','🍉','⭐','🎲','🎧','🌈','🐼'];let deck=[...icons,...icons].sort(()=>Math.random()-.5);opened=[];matched=[];box.innerHTML='<h3>جفت‌های یکسان رو پیدا کن</h3><p class="muted">دو کارت رو باز کن و شکل‌های مشابه رو به خاطر بسپار.</p><div class="cards" id="mem"></div><p id="memmsg" class="muted">جفت‌های پیدا شده: ۰ از ۸</p><button class="btn" id="memreset">شروع دوباره</button>';let area=document.getElementById('mem');deck.forEach((v,i)=>{let b=document.createElement('button');b.className='memory';b.textContent='؟';b.onclick=()=>{if(opened.length===2||matched.includes(i)||opened.includes(i))return;b.textContent=v;opened.push(i);if(opened.length===2){let [a,c]=opened;if(deck[a]===deck[c]){matched.push(a,c);[a,c].forEach(k=>area.children[k].classList.add('done'));opened=[];document.getElementById('memmsg').textContent='جفت‌های پیدا شده: '+matched.length/2+' از ۸';if(matched.length===16)document.getElementById('memmsg').textContent='آفرین! همه جفت‌ها رو پیدا کردی 🎉';}else setTimeout(()=>{[a,c].forEach(k=>area.children[k].textContent='؟');opened=[];},750);}};area.appendChild(b)});document.getElementById('memreset').onclick=memoryGame;}
-function reactionGame(){clearTimeout(reactTimer);reactState='idle';box.innerHTML='<h3>سرعت واکنش ⚡</h3><p class="muted">روی شروع بزن و وقتی رنگ دکمه سبز شد، سریع کلیک کن.</p><button class="btn" id="react">شروع</button><p id="reactmsg" class="muted">آماده‌ای؟</p>';let b=document.getElementById('react'),m=document.getElementById('reactmsg');b.onclick=()=>{if(reactState==='wait'){let ms=Math.round(performance.now()-reactStart);reactState='done';b.textContent='دوباره بازی کن';b.style.background='';m.textContent='زمان واکنشت: '+ms+' میلی‌ثانیه!';}else if(reactState==='idle'||reactState==='done'){reactState='wait';b.textContent='صبر کن...';b.style.background='#8a5722';m.textContent='منتظر سبز شدن باش...';reactTimer=setTimeout(()=>{if(reactState==='wait'){reactState='go';reactStart=performance.now();b.textContent='الان کلیک کن!';b.style.background='#12866e';}},1200+Math.random()*2200);}else if(reactState==='go'){} };b.addEventListener('click',()=>{if(reactState==='go'){let ms=Math.round(performance.now()-reactStart);reactState='done';b.textContent='دوباره بازی کن';b.style.background='';m.textContent='عالی! زمان واکنشت '+ms+' میلی‌ثانیه بود.'}});}
-function guessGame(){secret=Math.floor(Math.random()*100)+1;tries=0;box.innerHTML='<h3>عدد مخفی رو پیدا کن 🔢</h3><p class="muted">من یک عدد بین ۱ تا ۱۰۰ انتخاب کردم.</p><input id="guessin" type="number" min="1" max="100" placeholder="حدست چنده؟"><button class="btn" id="guessbtn">ثبت حدس</button><p id="guessmsg" class="muted">منتظر حدست هستم!</p><button class="chip" id="guessreset">بازی جدید</button>';let inp=document.getElementById('guessin'),msg=document.getElementById('guessmsg');document.getElementById('guessbtn').onclick=()=>{let n=Number(inp.value);if(!Number.isInteger(n)||n<1||n>100){msg.textContent='یک عدد صحیح بین ۱ تا ۱۰۰ وارد کن.';return}tries++;msg.textContent=n===secret?'درست گفتی! 🎉 با '+tries+' حدس پیداش کردی.':n<secret?'بزرگ‌تر حدس بزن!':'کوچک‌تر حدس بزن!';};document.getElementById('guessreset').onclick=guessGame;}
 
-function targetGame(){
- let score=0,left=20,interval=null;
- box.innerHTML='<h3>نشانه‌گیری رنگی 🎯</h3><p class="muted">هدف‌های رنگی را لمس کن و در ۲۰ ثانیه بیشترین امتیاز را بگیر.</p><p id="targetStats">امتیاز: ۰ | زمان: ۲۰</p><div id="targetStage" style="position:relative;height:220px;max-width:500px;margin:12px auto;background:linear-gradient(145deg,#172e4b,#10182a);border:1px solid #ffffff25;border-radius:16px;overflow:hidden"><span class="muted" style="display:grid;place-items:center;height:100%">برای شروع روی دکمه بزن</span></div><button class="btn" id="targetStart">شروع بازی</button>';
- const stage=document.getElementById('targetStage'),stats=document.getElementById('targetStats'),start=document.getElementById('targetStart');
- function spawn(){
-  stage.innerHTML='';
-  const t=document.createElement('button');const size=48;
-  t.textContent='✦';t.setAttribute('aria-label','هدف رنگی');
-  t.style.cssText=`position:absolute;width:${size}px;height:${size}px;border:3px solid #fff9;border-radius:50%;background:hsl(${Math.random()*360},85%,55%);color:white;font-size:25px;left:${Math.random()*Math.max(1,stage.clientWidth-size)}px;top:${Math.random()*Math.max(1,stage.clientHeight-size)}px;cursor:pointer;box-shadow:0 0 18px #ffffff55`;
-  t.onclick=()=>{if(left<=0)return;score++;stats.textContent='امتیاز: '+score+' | زمان: '+left;spawn()};
-  stage.append(t);
+<header>
+  <div class="logo">🎮 GAMEZONE</div>
+  <div class="creator">AMIR TR</div>
+  <p>به دنیای هیجان و بازی خوش آمدی!</p>
+  <nav>
+    <a href="#games">بازی‌ها</a>
+    <a href="#about">درباره ما</a>
+  </nav>
+</header>
+
+<main class="container" id="games">
+  <h2 class="section-title">🔥 مجموعه بازی‌های GameZone</h2>
+  <div class="games" id="gamesList"></div>
+
+  <section id="playArea">
+    <h2 id="gameTitle">بازی</h2>
+    <div class="game-info" id="gameScore"></div>
+    <div id="gamebox"></div>
+    <button class="main-btn" onclick="closeGame()">بستن بازی</button>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">درباره GameZone</h2>
+    <p style="text-align:center;color:#c3b9dd">
+      ساخته شده برای عاشقان بازی 🎮<br>
+      طراحی و مدیریت: AMIR TR
+    </p>
+  </section>
+</main>
+
+<footer>© 2026 GAMEZONE | ساخته شده توسط AMIR TR</footer>
+
+<script>
+const games=[
+ {id:"memory",name:"حافظه قوی",desc:"جفت کارت‌های مشابه را پیدا کن.",emoji:"🧠",image:"photo-1511512578047-dfb367046420"},
+ {id:"reaction",name:"سرعت واکنش",desc:"در لحظه مناسب کلیک کن.",emoji:"⚡",image:"photo-1542751371-adc38448a05e"},
+ {id:"guess",name:"حدس عدد",desc:"عدد مخفی را پیدا کن.",emoji:"🔢",image:"photo-1550745165-9bc0b252726f"},
+ {id:"ttt",name:"بازی دوز",desc:"سه علامت را در یک ردیف قرار بده.",emoji:"❌",image:"photo-1493711662062-fa541adb3fc8"},
+ {id:"target",name:"نشانه‌گیری",desc:"هدف‌ها را سریع پیدا کن.",emoji:"🎯",image:"photo-1542751371-adc38448a05e"},
+ {id:"balloon",name:"ترکاندن بادکنک",desc:"بادکنک‌ها را بترکان.",emoji:"🎈",image:"photo-1511512578047-dfb367046420"},
+ {id:"dodge",name:"جاخالی",desc:"از موانع دوری کن.",emoji:"☄️",image:"photo-1511512578047-dfb367046420"},
+ {id:"pong",name:"Pong",desc:"توپ را به زمین حریف برگردان.",emoji:"🏓",image:"photo-1542751371-adc38448a05e"},
+ {id:"breakout",name:"Breakout",desc:"آجرها را با توپ نابود کن.",emoji:"🧱",image:"photo-1550745165-9bc0b252726f"},
+ {id:"snake",name:"Snake",desc:"مار را هدایت کن و امتیاز بگیر.",emoji:"🐍",image:"photo-1511512578047-dfb367046420"},
+ {id:"world",name:"Block World",desc:"دنیای مکعبی خودت را بساز.",emoji:"🌍",image:"photo-1511512578047-dfb367046420"}
+];
+
+const list=document.getElementById("gamesList");
+const box=document.getElementById("gamebox");
+const area=document.getElementById("playArea");
+let current="",score=0,cleanup=null;
+
+function best(id){return Number(localStorage.getItem("gz-best-"+id)||0)}
+function saveBest(id,value){
+ if(value>best(id))localStorage.setItem("gz-best-"+id,value);
+}
+function renderCards(){
+ list.innerHTML=games.map(g=>`
+ <article class="card">
+  <div class="cover" style="background-image:linear-gradient(#130b3880,#130b3880),url(https://images.unsplash.com/${g.image}?w=700)">
+   <span>${g.emoji}</span>
+  </div>
+  <div class="card-content">
+   <h3>${g.name}</h3><p>${g.desc}</p>
+   <div class="record">🏆 بهترین رکورد: <b id="best-${g.id}">${best(g.id)}</b></div>
+   <button class="play" onclick="showGame('${g.id}')">شروع بازی</button>
+  </div>
+ </article>`).join("");
+}
+function updateScore(n){
+ score=n;
+ document.getElementById("gameScore").textContent=
+ "امتیاز: "+score+" | 🏆 رکورد: "+best(current);
+ saveBest(current,score);
+ const el=document.getElementById("best-"+current);
+ if(el)el.textContent=best(current);
+}
+function closeGame(){
+ if(cleanup)cleanup();
+ cleanup=null;box.innerHTML="";area.style.display="none";
+}
+function showGame(id){
+ closeGame();current=id;score=0;
+ area.style.display="block";
+ document.getElementById("gameTitle").textContent=games.find(g=>g.id===id).name;
+ updateScore(0);
+ area.scrollIntoView({behavior:"smooth"});
+ const funcs={memory:memoryGame,reaction:reactionGame,guess:guessGame,
+ ttt:tttGame,target:targetGame,balloon:balloonGame,dodge:dodgeGame,
+ pong:pongGame,breakout:breakoutGame,snake:snakeGame,world:worldGame};
+ funcs[id]();
+}
+function btn(label,fn){
+ const b=document.createElement("button");b.className="game-button";
+ b.textContent=label;b.onclick=fn;return b;
+}
+function memoryGame(){
+ let symbols=["🍎","🍎","🚀","🚀","🎮","🎮","⭐","⭐","🐱","🐱","💎","💎"];
+ symbols.sort(()=>Math.random()-.5);
+ let first=null,lock=false,matches=0;
+ const grid=document.createElement("div");
+ grid.style.cssText="display:grid;grid-template-columns:repeat(4,65px);gap:9px;justify-content:center";
+ symbols.forEach(s=>{
+  const b=btn("❔",()=>{
+   if(lock||b.dataset.done||b===first)return;
+   b.textContent=s;
+   if(!first){first=b;return}
+   lock=true;
+   if(first.textContent===b.textContent){
+    first.dataset.done="1";b.dataset.done="1";matches++;updateScore(matches);
+    first=null;lock=false;
+    if(matches===6)box.append("آفرین! همه را پیدا کردی 🎉");
+   }else setTimeout(()=>{first.textContent="❔";b.textContent="❔";first=null;lock=false},650);
+  });
+  b.style.height="60px";b.style.fontSize="25px";grid.append(b);
+ });
+ box.append(grid);
+}
+function reactionGame(){
+ let start=0,waiting=false,timer;
+ const msg=document.createElement("p");msg.textContent="برای شروع کلیک کن.";
+ const b=btn("شروع",()=>{
+  clearTimeout(timer);waiting=false;b.disabled=true;b.textContent="صبر کن...";
+  msg.textContent="منتظر سبز شدن صفحه باش!";
+  timer=setTimeout(()=>{waiting=true;start=Date.now();b.disabled=false;b.textContent="الان کلیک کن!"},1000+Math.random()*3000);
+ });
+ b.onclick=()=>{
+  if(!waiting&&!b.disabled){msg.textContent="اول شروع کن و منتظر بمان!";return}
+  if(waiting){let t=Date.now()-start;waiting=false;b.textContent="دوباره بازی";msg.textContent=t+" میلی‌ثانیه";updateScore(Math.max(1,Math.round(1000/t*100)))}
+ };
+ box.append(msg,b);
+}
+function guessGame(){
+ let answer=Math.floor(Math.random()*100)+1,tries=0;
+ const input=document.createElement("input");input.type="number";input.placeholder="عدد بین ۱ تا ۱۰۰";
+ const msg=document.createElement("p");
+ const b=btn("حدس بزن",()=>{
+  let n=Number(input.value);if(!n||n>100||n<1)return;
+  tries++;
+  if(n===answer){msg.textContent="درست حدس زدی! 🎉";updateScore(Math.max(1,101-tries))}
+  else msg.textContent=n>answer?"عدد کوچک‌تره!":"عدد بزرگ‌تره!";
+ });
+ box.append(input,b,msg);
+}
+function tttGame(){
+ let cells=Array(9).fill(""),turn="X",ended=false;
+ const grid=document.createElement("div");
+ grid.style.cssText="display:grid;grid-template-columns:repeat(3,75px);gap:7px;justify-content:center";
+ const msg=document.createElement("p");msg.textContent="نوبت X";
+ function check(){
+  let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let win=wins.find(a=>cells[a[0]]&&a.every(i=>cells[i]===cells[a[0]]));
+  if(win){ended=true;msg.textContent="برنده: "+cells[win[0]];if(cells[win[0]]==="X")updateScore(1)}
+  else if(cells.every(Boolean)){ended=true;msg.textContent="مساوی!"}
  }
- start.onclick=()=>{clearInterval(interval);score=0;left=20;start.disabled=true;stats.textContent='امتیاز: ۰ | زمان: ۲۰';spawn();interval=setInterval(()=>{left--;stats.textContent='امتیاز: '+score+' | زمان: '+left;if(left<=0){clearInterval(interval);stage.innerHTML='<div style="display:grid;place-items:center;height:100%;font-size:22px">پایان بازی! 🎉</div>';start.disabled=false;start.textContent='دوباره بازی کن'}},1000)};
+ cells.forEach((_,i)=>{
+  let b=btn("",()=>{if(ended||cells[i])return;cells[i]=turn;b.textContent=turn;check();turn=turn==="X"?"O":"X";if(!ended)msg.textContent="نوبت "+turn});
+  b.style.height="65px";b.style.fontSize="25px";grid.append(b);
+ });
+ box.append(grid,msg,btn("شروع دوباره",()=>showGame("ttt")));
+}
+function targetGame(){
+ let hits=0,miss=0;
+ const board=document.createElement("div");
+ board.style.cssText="height:260px;position:relative;background:#090719;border-radius:15px";
+ const target=document.createElement("button");
+ target.textContent="🎯";target.style.cssText="position:absolute;font-size:35px;border:0;background:none";
+ function move(){target.style.left=Math.random()*80+"%";target.style.top=Math.random()*75+"%"}
+ target.onclick=()=>{hits++;updateScore(hits);move()};
+ board.append(target);box.append(board,btn("شروع دوباره",()=>showGame("target")));move();
 }
 function balloonGame(){
- let score=0,left=20,tick=null;
- box.innerHTML='<h3>ترکاندن بادکنک 🎈</h3><p class="muted">روی بادکنک‌ها بزن و در ۲۰ ثانیه امتیاز جمع کن.</p><p id="balStats">امتیاز: ۰ | زمان: ۲۰</p><div id="balStage" style="position:relative;height:220px;max-width:500px;margin:12px auto;background:#101d35;border-radius:16px;overflow:hidden"></div><button class="btn" id="balStart">شروع بازی</button>';
- const stage=document.getElementById('balStage'),stats=document.getElementById('balStats'),start=document.getElementById('balStart');
- function balloon(){
-  const b=document.createElement('button');const colors=['#fa6687','#8d7aff','#35cbb6','#ffc45c'];
-  b.textContent='🎈';b.setAttribute('aria-label','بادکنک');b.style.cssText=`position:absolute;left:${Math.random()*85+3}%;top:${Math.random()*65+5}%;font-size:34px;background:transparent;border:0;cursor:pointer`;
-  b.onclick=()=>{score++;stats.textContent='امتیاز: '+score+' | زمان: '+left;b.remove();if(left>0)balloon()};stage.append(b);
- }
- start.onclick=()=>{clearInterval(tick);score=0;left=20;stage.innerHTML='';start.disabled=true;for(let i=0;i<5;i++)balloon();stats.textContent='امتیاز: ۰ | زمان: ۲۰';tick=setInterval(()=>{left--;stats.textContent='امتیاز: '+score+' | زمان: '+left;if(left<=0){clearInterval(tick);stage.innerHTML='<div style="display:grid;place-items:center;height:100%;font-size:22px">آفرین! امتیاز تو: '+score+' 🎉</div>';start.disabled=false;start.textContent='دوباره بازی کن'}},1000)};
+ let count=0;
+ const b=btn("🎈 بترکان!",()=>{
+  count++;b.textContent=["🎈","🎈","🎈","💥"][count%4]+" بترکان!";
+  updateScore(count);
+ });
+ b.style.fontSize="35px";box.append(b);
 }
 function dodgeGame(){
- box.innerHTML='<h3>فرار از شهاب‌سنگ ☄️</h3><p class="muted">با دکمه‌های چپ و راست سفینه را حرکت بده و از شهاب‌سنگ‌ها دوری کن. روی موبایل هم از دکمه‌ها استفاده کن.</p><p id="dodgeScore">امتیاز: ۰</p><div id="dodgeStage" style="position:relative;height:250px;max-width:420px;margin:12px auto;background:radial-gradient(circle at 50% 20%,#263d6a,#090e1e);border:1px solid #ffffff22;border-radius:16px;overflow:hidden"><div id="ship" style="position:absolute;bottom:8px;left:47%;font-size:30px">🚀</div></div><div style="display:flex;justify-content:center;gap:12px"><button class="btn" id="leftMove">◀ چپ</button><button class="btn" id="rightMove">راست ▶</button></div><button class="chip" id="dodgeStart">شروع دوباره</button>';
- const stage=document.getElementById('dodgeStage'),ship=document.getElementById('ship'),scoreEl=document.getElementById('dodgeScore');
- let x=47,score=0,active=false,timer=null,rocks=[];
- function move(dx){if(active){x=Math.max(2,Math.min(90,x+dx));ship.style.left=x+'%'}}
- document.getElementById('leftMove').onclick=()=>move(-5);document.getElementById('rightMove').onclick=()=>move(5);
- function end(){active=false;clearInterval(timer);scoreEl.textContent='برخورد شد! امتیاز: '+score+' — برای بازی دوباره شروع را بزن.'}
- document.getElementById('dodgeStart').onclick=()=>{
-  clearInterval(timer);rocks.forEach(r=>r.remove());rocks=[];x=47;score=0;active=true;ship.style.left=x+'%';scoreEl.textContent='امتیاز: ۰';
-  timer=setInterval(()=>{
-   score++;scoreEl.textContent='امتیاز: '+score;
-   if(Math.random()<.65){const r=document.createElement('span');r.textContent='☄️';r.style.cssText=`position:absolute;top:-25px;left:${Math.random()*90+2}%;font-size:24px`;stage.append(r);rocks.push(r)}
-   rocks.forEach(r=>{let top=(parseFloat(r.style.top)||-25)+9;r.style.top=top+'px';if(top>215){r.remove();rocks=rocks.filter(a=>a!==r)}else{let rx=parseFloat(r.style.left),sx=x;if(top>185&&Math.abs(rx-sx)<9){end()}}});
-  },180);
- };
-}
-
-function tttGame(){let cells=Array(9).fill(''),turn='X',over=false;box.innerHTML='<h3>دوز ⭕</h3><p class="muted">نوبت بازیکن X</p><div class="ttt" id="board"></div><button class="btn" id="tttreset">شروع دوباره</button>';let status=box.querySelector('p'),board=document.getElementById('board');function win(){let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return lines.some(l=>l.every(i=>cells[i]===turn));}cells.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>{if(over||cells[i])return;cells[i]=turn;b.textContent=turn;if(win()){status.textContent='بازیکن '+turn+' برنده شد! 🎉';over=true}else if(cells.every(Boolean)){status.textContent='مساوی شد!';over=true}else{turn=turn==='X'?'O':'X';status.textContent='نوبت بازیکن '+turn}};board.appendChild(b)});document.getElementById('tttreset').onclick=tttGame;}
-function show(name){
-  clean();
-
-  if(name==="memory") memory();
-  if(name==="reaction") reaction();
-  if(name==="guess") guess();
-  if(name==="ttt") ttt();
-  if(name==="target") target();
-  if(name==="balloon") balloon();
-  if(name==="dodge") dodge();
-  if(name==="pong") pong();
-  if(name==="breakout") breakout();
-  if(name==="snake") snake();
-  if(name==="world") world();
-}
- 
-function pong(){
- box.innerHTML=`
- <h2>🏓 Pong</h2>
- <p>با کلیدهای بالا و پایین حرکت کن.</p>
- <canvas id="pong" width="600" height="350" style="width:100%;max-width:600px;background:#09051d"></canvas>
- <p id="pongScore">امتیاز: ۰</p>`;
- const c=document.getElementById("pong");
- const x=c.getContext("2d");
- let y=140,bx=300,by=170,dx=4,dy=3,score=0;
- document.onkeydown=e=>{
- if(e.key==="ArrowUp")y-=20;
- if(e.key==="ArrowDown")y+=20;
- };
- const timer=setInterval(()=>{
- if(!document.getElementById("pong")){clearInterval(timer);return;}
- x.fillStyle="#09051d";x.fillRect(0,0,600,350);
- x.fillStyle="#22d3ee";x.fillRect(15,y,12,70);
- x.fillStyle="#ff7139";x.fillRect(573,by-30,12,60);
- x.beginPath();x.arc(bx,by,9,0,7);
- x.fillStyle="white";x.fill();
- bx+=dx;by+=dy;
- if(by<9||by>341)dy=-dy;
- if(bx<27&&by>y&&by<y+70){
- dx=Math.abs(dx);score++;
- document.getElementById("pongScore").textContent="امتیاز: "+score;
+ let x=50,y=85,obstacles=[],alive=true;
+ const c=document.createElement("canvas");c.width=320;c.height=300;box.append(c);
+ const ctx=c.getContext("2d");
+ function key(e){if(e.key==="ArrowLeft")x=Math.max(5,x-8);if(e.key==="ArrowRight")x=Math.min(95,x+8)}
+ document.addEventListener("keydown",key);
+ let frame=0;
+ function draw(){
+  if(!alive)return;
+  ctx.clearRect(0,0,320,300);ctx.fillStyle="#27d7ff";ctx.fillRect(x*3-8,260,16,20);
+  if(frame++%30===0)obstacles.push({x:Math.random()*300,y:0});
+  obstacles.forEach(o=>{o.y+=3;ctx.fillStyle="#ff4fc8";ctx.fillRect(o.x,o.y,18,18)});
+  obstacles=obstacles.filter(o=>o.y<300);
+  if(obstacles.some(o=>o.y>245&&Math.abs(o.x-(x*3))<18)){alive=false;ctx.fillStyle="white";ctx.fillText("پایان بازی!",120,150);return}
+  updateScore(Math.floor(frame/10));requestAnimationFrame(draw);
  }
- if(bx>573)dx=-Math.abs(dx);
- if(bx<0){bx=300;by=170;dx=4;}
- y=Math.max(0,Math.min(280,y));
- },20);
+ draw();cleanup=()=>{alive=false;document.removeEventListener("keydown",key)};
 }
-
-function breakout(){
- box.innerHTML=`
- <h2>🧱 Breakout</h2>
- <p>موس را حرکت بده تا توپ را برگردانی.</p>
- <canvas id="breakCanvas" width="600" height="400" style="width:100%;max-width:600px;background:#09051d"></canvas>
- <p id="breakScore">امتیاز: ۰</p>`;
- const c=document.getElementById("breakCanvas");
- const x=c.getContext("2d");
- let bx=300,by=300,dx=3,dy=-3,p=250,score=0;
- let blocks=[];
- for(let r=0;r<4;r++)
- for(let k=0;k<8;k++)
- blocks.push([15+k*72,35+r*27,true]);
- c.onmousemove=e=>{
- const rect=c.getBoundingClientRect();
- p=(e.clientX-rect.left)*600/rect.width-50;
- };
- const timer=setInterval(()=>{
- if(!document.getElementById("breakCanvas")){
- clearInterval(timer);return;
- }
- x.fillStyle="#09051d";x.fillRect(0,0,600,400);
- blocks.forEach(b=>{
- if(b[2]){
- x.fillStyle=["#ff5733","#a855f7","#22d3ee","#facc15"][Math.floor(b[1]/27)%4];
- x.fillRect(b[0],b[1],65,20);
- }
+function pongGame(){
+ canvasGame(600,350,(ctx,w,h)=>{
+  let x=50,y=160,vx=4,vy=3,p=150,ai=150,alive=true;
+  function key(e){if(e.key==="ArrowUp")p-=22;if(e.key==="ArrowDown")p+=22}
+  document.addEventListener("keydown",key);
+  function draw(){
+   if(!alive)return;
+   ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";
+   ctx.fillRect(15,p,12,75);ctx.fillRect(w-27,ai,12,75);
+   ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();
+   x+=vx;y+=vy;if(y<8||y>h-8)vy=-vy;
+   if(x<27&&y>p&&y<p+75)vx=Math.abs(vx);
+   if(x>w-27&&y>ai&&y<ai+75)vx=-Math.abs(vx);
+   ai+=((y-37.5)-ai)*.04;
+   if(x<0||x>w){alive=false;ctx.fillText("پایان بازی!",260,170);return}
+   updateScore(Math.floor((Date.now()-started)/1000));
+   requestAnimationFrame(draw);
+  }
+  let started=Date.now();draw();
+  cleanup=()=>{alive=false;document.removeEventListener("keydown",key)};
  });
- x.fillStyle="white";x.fillRect(p,370,100,12);
- x.beginPath();x.arc(bx,by,8,0,7);x.fill();
- bx+=dx;by+=dy;
- if(bx<8||bx>592)dx=-dx;
- if(by<8)dy=-dy;
- if(by>360&&bx>p&&bx<p+100)dy=-Math.abs(dy);
- blocks.forEach(b=>{
- if(b[2]&&bx>b[0]&&bx<b[0]+65&&by>b[1]&&by<b[1]+20){
- b[2]=false;dy=Math.abs(dy);score++;
- document.getElementById("breakScore").textContent="امتیاز: "+score;
- }
+}
+function canvasGame(w,h,fn){
+ const c=document.createElement("canvas");c.width=w;c.height=h;
+ box.append(c);fn(c.getContext("2d"),w,h);
+}
+function breakoutGame(){
+ canvasGame(600,400,(ctx,w,h)=>{
+  let x=300,y=300,vx=3,vy=-4,p=250,alive=true;
+  let bricks=Array.from({length:35},(_,i)=>({x:10+(i%7)*83,y:25+Math.floor(i/7)*27,on:true}));
+  function move(e){let r=ctx.canvas.getBoundingClientRect();p=(e.clientX-r.left)*w/r.width-45}
+  ctx.canvas.addEventListener("pointermove",move);
+  function draw(){
+   if(!alive)return;
+   ctx.clearRect(0,0,w,h);
+   bricks.forEach(b=>{if(b.on){ctx.fillStyle="#9b5cff";ctx.fillRect(b.x,b.y,70,17);if(x>b.x&&x<b.x+70&&y>b.y&&y<b.y+17){b.on=false;vy=-vy;updateScore(score+1)}}});
+   ctx.fillStyle="#27d7ff";ctx.fillRect(p,370,90,12);
+   ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();
+   x+=vx;y+=vy;if(x<8||x>w-8)vx=-vx;if(y<8)vy=-vy;
+   if(y>358&&x>p&&x<p+90)vy=-Math.abs(vy);
+   if(y>h){alive=false;ctx.fillText("پایان بازی",260,210);return}
+   if(bricks.every(b=>!b.on)){alive=false;ctx.fillText("برنده شدی!",260,210);return}
+   requestAnimationFrame(draw);
+  }
+  draw();cleanup=()=>{alive=false;ctx.canvas.removeEventListener("pointermove",move)};
  });
- if(by>400){bx=300;by=300;dy=-3;}
- },20);
 }
-
-function snake(){
- box.innerHTML=`
- <h2>🐍 Snake</h2>
- <p>با کلیدهای جهت‌نما حرکت کن.</p>
- <canvas id="snakeCanvas" width="400" height="400" style="width:100%;max-width:400px;background:#09051d"></canvas>
- <p id="snakeScore">امتیاز: ۰</p>`;
- const c=document.getElementById("snakeCanvas");
- const x=c.getContext("2d");
- let s=[[200,200],[180,200],[160,200]];
- let d=[20,0],f=[100,100],score=0;
- document.onkeydown=e=>{
- if(e.key==="ArrowUp"&&d[1]===0)d=[0,-20];
- if(e.key==="ArrowDown"&&d[1]===0)d=[0,20];
- if(e.key==="ArrowLeft"&&d[0]===0)d=[-20,0];
- if(e.key==="ArrowRight"&&d[0]===0)d=[20,0];
- };
- const timer=setInterval(()=>{
- if(!document.getElementById("snakeCanvas")){
- clearInterval(timer);return;
- }
- let h=[s[0][0]+d[0],s[0][1]+d[1]];
- if(h[0]<0||h[0]>=400||h[1]<0||h[1]>=400||
- s.some(a=>a[0]===h[0]&&a[1]===h[1])){
- s=[[200,200],[180,200],[160,200]];
- d=[20,0];score=0;
- }else{
- s.unshift(h);
- if(h[0]===f[0]&&h[1]===f[1]){
- score++;
- f=[Math.floor(Math.random()*20)*20,Math.floor(Math.random()*20)*20];
- }else s.pop();
- }
- x.fillStyle="#09051d";x.fillRect(0,0,400,400);
- x.fillStyle="#22c55e";
- s.forEach(a=>x.fillRect(a[0],a[1],18,18));
- x.fillStyle="#ff5733";x.fillRect(f[0],f[1],18,18);
- document.getElementById("snakeScore").textContent="امتیاز: "+score;
- },130);
+function snakeGame(){
+ canvasGame(400,400,(ctx)=>{
+  let snake=[{x:10,y:10}],dir={x:1,y:0},food={x:15,y:15},alive=true;
+  function key(e){
+   if(e.key==="ArrowUp"&&dir.y!==1)dir={x:0,y:-1};
+   if(e.key==="ArrowDown"&&dir.y!==-1)dir={x:0,y:1};
+   if(e.key==="ArrowLeft"&&dir.x!==1)dir={x:-1,y:0};
+   if(e.key==="ArrowRight"&&dir.x!==-1)dir={x:1,y:0};
+  }
+  document.addEventListener("keydown",key);
+  let timer=setInterval(()=>{
+   if(!alive)return;
+   let head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+   if(head.x<0||head.x>=20||head.y<0||head.y>=20||snake.some(s=>s.x===head.x&&s.y===head.y)){alive=false;return}
+   snake.unshift(head);
+   if(head.x===food.x&&head.y===food.y){updateScore(snake.length-1);food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}
+   else snake.pop();
+   ctx.clearRect(0,0,400,400);
+   ctx.fillStyle="#27d7ff";snake.forEach(s=>ctx.fillRect(s.x*20,s.y*20,18,18));
+   ctx.fillStyle="#ff4fc8";ctx.fillRect(food.x*20,food.y*20,18,18);
+  },140);
+  cleanup=()=>{alive=false;clearInterval(timer);document.removeEventListener("keydown",key)};
+ });
 }
-
-function world(){
- box.innerHTML=`
- <h2>🌍 Block World</h2>
- <p>روی خانه‌ها بزن تا بلوک‌ها تغییر کنند.</p>
- <div id="worldGrid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:420px;margin:auto"></div>`;
- const w=document.getElementById("worldGrid");
- const colors=["#25834b","#8b5a2b","#777","#2876bc","#d5a63b"];
- const emojis=["🌿","🟫","🪨","🟦","🟨",""];
- for(let i=0;i<100;i++){
- let b=document.createElement("button"),n=0;
- b.style.aspectRatio="1";
- b.style.padding="0";
- b.textContent="🌿";
- b.onclick=()=>{
- n=(n+1)%6;
- b.style.background=n===0?"#25834b":colors[n-1];
- b.textContent=emojis[n];
- };
- w.appendChild(b);
+function worldGame(){
+ const grid=document.createElement("div");
+ grid.style.cssText="display:grid;grid-template-columns:repeat(8,38px);gap:4px;justify-content:center";
+ const blocks=["🟩","🟫","🟦","🪨","🌳","💎"];
+ for(let i=0;i<64;i++){
+  let b=btn(blocks[Math.floor(Math.random()*blocks.length)],()=>{
+   b.textContent=blocks[Math.floor(Math.random()*blocks.length)];
+   updateScore(score+1);
+  });
+  b.style.cssText+="width:38px;height:38px;padding:0";
+  grid.append(b);
  }
+ box.append(grid);
 }
-
-document.querySelectorAll('.game-tabs button').forEach(b=>b.onclick=()=>show(b.dataset.game));
-document.querySelectorAll('.chip[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip[data-filter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.card').forEach(c=>c.style.display=b.dataset.filter==='all'||c.dataset.cat===b.dataset.filter?'':'none')});
-show('memory');
-</script></body></html>
+renderCards();
+</script>
+</body>
+</html>

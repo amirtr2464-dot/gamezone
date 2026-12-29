@@ -36,6 +36,7 @@ header{text-align:center;padding:35px 14px 22px;perspective:900px}
 footer{text-align:center;color:#a49abb;padding:24px}
 @media(max-width:560px){header{padding-top:23px}.hero{padding:18px 12px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-card{padding:9px;min-height:155px}.game-icon{font-size:39px}.game-card h3{font-size:14px}#game-panel{padding:10px}#stage{min-height:300px;height:55vh}}
 </style>
+
 <script type="importmap">
 {
   "imports": {
@@ -50,6 +51,7 @@ footer{text-align:center;color:#a49abb;padding:24px}
   <div class="logo">AMIR TR</div>
   <div class="tagline">🌌 دنیای سه‌بعدی بازی‌ها | 3D GAMEZONE 🌌</div>
 </header>
+
 <main class="wrap">
   <section class="hero">
     <h1>به دنیای سه‌بعدی GameZone خوش آمدی!</h1>
@@ -59,7 +61,9 @@ footer{text-align:center;color:#a49abb;padding:24px}
       <div class="stat">🏆 بهترین امتیاز: <b id="best-score">۰</b></div>
     </div>
   </section>
+
   <h2 class="section-title">🎮 انتخاب بازی</h2>
+
   <section class="games" id="games">
     <button class="game-card" data-game="memory"><div class="game-icon">🧠</div><h3>حافظه قوی</h3><p>جفت شکل‌های سه‌بعدی را پیدا کن</p><span class="record">رکورد: <b id="r-memory">۰</b></span></button>
     <button class="game-card" data-game="reaction"><div class="game-icon">⚡</div><h3>سرعت واکنش</h3><p>وقتی هدف سبز شد کلیک کن</p><span class="record">رکورد: <b id="r-reaction">۰</b></span></button>
@@ -73,14 +77,22 @@ footer{text-align:center;color:#a49abb;padding:24px}
     <button class="game-card" data-game="snake"><div class="game-icon">🐍</div><h3>مار سه‌بعدی</h3><p>غذا بخور و بزرگ شو</p><span class="record">رکورد: <b id="r-snake">۰</b></span></button>
     <button class="game-card" data-game="world"><div class="game-icon">🌍</div><h3>Block World 3D</h3><p>دنیای بلوکی خودت را بساز</p><span class="record">بلوک‌سازی آزاد</span></button>
   </section>
+
   <section id="game-panel">
-    <div class="game-head"><h2 id="game-title">بازی</h2><button class="action secondary" id="close-game">✖ بازگشت</button></div>
+    <div class="game-head">
+      <h2 id="game-title">بازی</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="action" id="restart-game" type="button">↻ شروع مجدد</button>
+        <button class="action secondary" id="close-game" type="button">✖ بازگشت</button>
+      </div>
+    </div>
     <div id="stage"></div>
     <div id="message" aria-live="polite"></div>
     <div id="controls"></div>
     <div class="hint" id="hint"></div>
   </section>
 </main>
+
 <footer>ساخته شده برای GameZone | <b>AMIR TR</b></footer>
 
 <script type="module">
@@ -89,16 +101,19 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const $ = (s) => document.querySelector(s);
 const stage = $("#stage"), panel = $("#game-panel"), message = $("#message"), controlsBox = $("#controls"), hint = $("#hint");
+
 const gameNames = {
   memory:"🧠 حافظه سه‌بعدی", reaction:"⚡ سرعت واکنش", guess:"🔢 حدس عدد", ttt:"❌ دوز سه‌بعدی",
   target:"🎯 نشانه‌گیری", balloon:"🎈 بادکنک سه‌بعدی", dodge:"☄️ جاخالی", pong:"🏓 پینگ‌پنگ سه‌بعدی",
   breakout:"🧱 Breakout سه‌بعدی", snake:"🐍 مار سه‌بعدی", world:"🌍 Block World 3D"
 };
+
 const state = {
   mode:"", scene:null, camera:null, renderer:null, orbit:null, raf:0, last:0,
   objects:[], pickables:[], timers:[], update:()=>{}, pointerMove:()=>{}, keys:{}, finished:false,
   score:0, worldMaterial:"grass"
 };
+
 const mats = {
   purple:new THREE.MeshStandardMaterial({color:0x8955e8,roughness:.36,metalness:.2}),
   cyan:new THREE.MeshStandardMaterial({color:0x26cfe5,roughness:.3,metalness:.22}),
@@ -111,6 +126,7 @@ const mats = {
   dark:new THREE.MeshStandardMaterial({color:0x222944,roughness:.6}),
   red:new THREE.MeshStandardMaterial({color:0xef4444,roughness:.3})
 };
+
 const cubeGeometry = new THREE.BoxGeometry(1,1,1);
 const sphereGeometry = new THREE.SphereGeometry(.48,24,18);
 const raycaster = new THREE.Raycaster();
@@ -118,72 +134,150 @@ const pointer = new THREE.Vector2();
 let worldGround = null;
 
 function say(text){ message.textContent = text; }
+
 function addObject(object, onPick=null){
-  state.scene.add(object); state.objects.push(object);
-  if(onPick){ object.userData.onPick = onPick; state.pickables.push(object); }
+  state.scene.add(object);
+  state.objects.push(object);
+  if(onPick){
+    object.userData.onPick = onPick;
+    state.pickables.push(object);
+  }
   return object;
 }
+
 function addCube(x,y,z,material="purple",onPick=null,sx=1,sy=1,sz=1){
   const mesh = new THREE.Mesh(cubeGeometry,mats[material] || mats.purple);
-  mesh.position.set(x,y,z); mesh.scale.set(sx,sy,sz); mesh.castShadow=true; mesh.receiveShadow=true;
+  mesh.position.set(x,y,z);
+  mesh.scale.set(sx,sy,sz);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
   return addObject(mesh,onPick);
 }
+
 function addSphere(x,y,z,material="cyan",onPick=null,radius=.45){
   const mesh = new THREE.Mesh(sphereGeometry,mats[material] || mats.cyan);
-  mesh.position.set(x,y,z); mesh.scale.setScalar(radius/.48); mesh.castShadow=true;
+  mesh.position.set(x,y,z);
+  mesh.scale.setScalar(radius/.48);
+  mesh.castShadow=true;
   return addObject(mesh,onPick);
 }
+
 function addFloor(size=12){
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(size,.3,size),new THREE.MeshStandardMaterial({color:0x171b35,metalness:.25,roughness:.65}));
-  mesh.position.y=-.25; mesh.receiveShadow=true; addObject(mesh);
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(size,.3,size),
+    new THREE.MeshStandardMaterial({color:0x171b35,metalness:.25,roughness:.65})
+  );
+  mesh.position.y=-.25;
+  mesh.receiveShadow=true;
+  addObject(mesh);
 }
-function addTimer(fn,ms){const id=setInterval(fn,ms);state.timers.push(()=>clearInterval(id));return id;}
-function addTimeout(fn,ms){const id=setTimeout(fn,ms);state.timers.push(()=>clearTimeout(id));return id;}
-function clearTimers(){state.timers.forEach(clear=>clear());state.timers=[];}
+
+function addTimer(fn,ms){
+  const id=setInterval(fn,ms);
+  state.timers.push(()=>clearInterval(id));
+  return id;
+}
+
+function addTimeout(fn,ms){
+  const id=setTimeout(fn,ms);
+  state.timers.push(()=>clearTimeout(id));
+  return id;
+}
+
+function clearTimers(){
+  state.timers.forEach(clear=>clear());
+  state.timers=[];
+}
+
 function clearGameObjects(){
   for(const object of state.objects){
     state.scene.remove(object);
-    if(object.geometry && object.geometry!==cubeGeometry && object.geometry!==sphereGeometry) object.geometry.dispose();
+    if(object.geometry && object.geometry!==cubeGeometry && object.geometry!==sphereGeometry){
+      object.geometry.dispose();
+    }
   }
-  state.objects=[]; state.pickables=[]; worldGround=null;
+  state.objects=[];
+  state.pickables=[];
+  worldGround=null;
 }
+
 function endGame(text,recordId=state.mode){
   if(state.finished)return;
-  state.finished=true; clearTimers(); say(text); saveRecord(recordId,state.score);
+  state.finished=true;
+  clearTimers();
+  say(text);
+  saveRecord(recordId,state.score);
 }
+
 function saveRecord(id,value){
   const key="amtr3d-"+id,old=Number(localStorage.getItem(key)||0);
   if(value>old)localStorage.setItem(key,String(value));
   refreshRecords();
 }
+
 function refreshRecords(){
   const ids=Object.keys(gameNames).filter(id=>id!=="world");
   let best=0;
-  ids.forEach(id=>{const val=Number(localStorage.getItem("amtr3d-"+id)||0);best=Math.max(best,val);const el=$("#r-"+id);if(el)el.textContent=String(val);});
+  ids.forEach(id=>{
+    const val=Number(localStorage.getItem("amtr3d-"+id)||0);
+    best=Math.max(best,val);
+    const el=$("#r-"+id);
+    if(el)el.textContent=String(val);
+  });
   $("#best-score").textContent=String(best);
 }
+
 function resize(){
   if(!state.renderer || !state.camera)return;
   const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-  state.camera.aspect=w/h; state.camera.updateProjectionMatrix(); state.renderer.setSize(w,h);
+  state.camera.aspect=w/h;
+  state.camera.updateProjectionMatrix();
+  state.renderer.setSize(w,h);
 }
+
+// تنظیم مرکزی دوربین برای تمام بازی‌ها، دقیقاً با زاویه‌ی پینگ‌پنگ
+// Block World هم با همین زاویه شروع می‌شود و امکان چرخاندن دوربین را دارد.
+function applyCentralCamera(){
+  if(!state.camera || !state.orbit)return;
+  state.camera.position.set(0,9,12);
+  state.camera.up.set(0,1,0);
+  state.orbit.target.set(0,0,0);
+  state.orbit.enabled = state.mode === "world";
+  state.orbit.update();
+  state.camera.lookAt(0,0,0);
+}
+
 function initRenderer(){
   if(state.renderer)return;
-  state.scene=new THREE.Scene(); state.scene.background=new THREE.Color(0x10152e); state.scene.fog=new THREE.Fog(0x10152e,19,40);
-  state.camera=new THREE.PerspectiveCamera(54,1,.1,100); state.camera.position.set(7,8,11);
+  state.scene=new THREE.Scene();
+  state.scene.background=new THREE.Color(0x10152e);
+  state.scene.fog=new THREE.Fog(0x10152e,19,40);
+  state.camera=new THREE.PerspectiveCamera(54,1,.1,100);
+  state.camera.position.set(0,9,12);
+
   state.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
   state.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  state.renderer.shadowMap.enabled=true; state.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  state.renderer.shadowMap.enabled=true;
+  state.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   stage.appendChild(state.renderer.domElement);
+
   state.scene.add(new THREE.HemisphereLight(0xc9e4ff,0x292044,2.1));
-  const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(6,12,8);sun.castShadow=true;state.scene.add(sun);
-  state.orbit=new OrbitControls(state.camera,state.renderer.domElement);state.orbit.enableDamping=true;state.orbit.enabled=false;
+  const sun=new THREE.DirectionalLight(0xffffff,2.4);
+  sun.position.set(6,12,8);
+  sun.castShadow=true;
+  state.scene.add(sun);
+
+  state.orbit=new OrbitControls(state.camera,state.renderer.domElement);
+  state.orbit.enableDamping=true;
+  state.orbit.enabled=false;
+
   state.renderer.domElement.addEventListener("pointerdown",onCanvasPointerDown);
   state.renderer.domElement.addEventListener("pointermove",onCanvasPointerMove);
   state.renderer.domElement.addEventListener("contextmenu",e=>e.preventDefault());
   window.addEventListener("resize",resize);
   resize();
 }
+
 function onCanvasPointerDown(event){
   if(!state.mode)return;
   const rect=state.renderer.domElement.getBoundingClientRect();
@@ -193,55 +287,118 @@ function onCanvasPointerDown(event){
   const hits=raycaster.intersectObjects(state.pickables,true);
   if(hits.length){
     let picked=hits[0].object;
-    while(picked && !picked.userData.onPick) picked=picked.parent;
-    if(picked && picked.userData.onPick) picked.userData.onPick(picked,event,hits[0]);
+    while(picked && !picked.userData.onPick)picked=picked.parent;
+    if(picked && picked.userData.onPick){
+      picked.userData.onPick(picked,event,hits[0]);
+    }
   }
 }
+
 function onCanvasPointerMove(event){
   if(!state.mode)return;
   const rect=state.renderer.domElement.getBoundingClientRect();
   state.pointerMove(event,(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height);
 }
+
 function animate(now){
   if(!state.mode)return;
   state.raf=requestAnimationFrame(animate);
-  const dt=Math.min(.05,Math.max(0,(now-state.last)/1000||0));state.last=now;
+  const dt=Math.min(.05,Math.max(0,(now-state.last)/1000||0));
+  state.last=now;
   if(state.orbit?.enabled)state.orbit.update();
   state.update(dt,now);
   state.renderer.render(state.scene,state.camera);
 }
+
 function startGame(id){
   if(!gameNames[id])return;
-  stopGame(); initRenderer();
-  state.mode=id;state.finished=false;state.score=0;state.keys={};state.update=()=>{};state.pointerMove=()=>{};
-  panel.style.display="block";$("#game-title").textContent=gameNames[id];controlsBox.innerHTML="";hint.textContent="";say("در حال آماده‌سازی بازی سه‌بعدی...");
+  stopGame();
+  initRenderer();
+
+  state.mode=id;
+  state.finished=false;
+  state.score=0;
+  state.keys={};
+  state.update=()=>{};
+  state.pointerMove=()=>{};
+
+  panel.style.display="block";
+  $("#game-title").textContent=gameNames[id];
+  controlsBox.innerHTML="";
+  hint.textContent="";
+  say("در حال آماده‌سازی بازی سه‌بعدی...");
+
   clearGameObjects();
   state.scene.background=new THREE.Color(id==="world"?0x9bd5f5:0x10152e);
   state.scene.fog=new THREE.Fog(id==="world"?0x9bd5f5:0x10152e,19,40);
-  state.camera.position.set(7,8,11);state.orbit.enabled=(id==="world");state.orbit.target.set(0,0,0);state.orbit.update();
-  const modes={memory:memoryGame,reaction:reactionGame,guess:guessGame,ttt:ticTacToe,target:targetGame,balloon:balloonGame,dodge:dodgeGame,pong:pongGame,breakout:breakoutGame,snake:snakeGame,world:blockWorld};
-  modes[id]();resize();stage.scrollIntoView({behavior:"smooth",block:"start"});
-  state.last=performance.now();state.raf=requestAnimationFrame(animate);
+
+  const modes={
+    memory:memoryGame,
+    reaction:reactionGame,
+    guess:guessGame,
+    ttt:ticTacToe,
+    target:targetGame,
+    balloon:balloonGame,
+    dodge:dodgeGame,
+    pong:pongGame,
+    breakout:breakoutGame,
+    snake:snakeGame,
+    world:blockWorld
+  };
+
+  modes[id]();
+  applyCentralCamera();
+  resize();
+  stage.scrollIntoView({behavior:"smooth",block:"start"});
+  state.last=performance.now();
+  state.raf=requestAnimationFrame(animate);
 }
+
 function stopGame(){
-  cancelAnimationFrame(state.raf);clearTimers();state.mode="";state.finished=true;state.update=()=>{};state.pointerMove=()=>{};state.keys={};
-  if(state.scene)clearGameObjects();if(state.orbit)state.orbit.enabled=false;
+  cancelAnimationFrame(state.raf);
+  clearTimers();
+  state.mode="";
+  state.finished=true;
+  state.update=()=>{};
+  state.pointerMove=()=>{};
+  state.keys={};
+  if(state.scene)clearGameObjects();
+  if(state.orbit)state.orbit.enabled=false;
 }
+
 window.addEventListener("keydown",e=>{
-  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key) && state.mode) e.preventDefault();
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key) && state.mode)e.preventDefault();
   state.keys[e.key]=true;
   if(state.mode==="snake")snakeDirection(e.key);
 });
+
 window.addEventListener("keyup",e=>{state.keys[e.key]=false;});
-$("#close-game").addEventListener("click",()=>{stopGame();panel.style.display="none";$("#games").scrollIntoView({behavior:"smooth"});});
-document.querySelectorAll(".game-card").forEach(button=>button.addEventListener("click",()=>startGame(button.dataset.game)));
+
+// دکمه‌ی شروع مجدد برای تمام بازی‌ها
+$("#restart-game").addEventListener("click",()=>{
+  const currentGame=state.mode;
+  if(currentGame)startGame(currentGame);
+});
+
+$("#close-game").addEventListener("click",()=>{
+  stopGame();
+  panel.style.display="none";
+  $("#games").scrollIntoView({behavior:"smooth"});
+});
+
+document.querySelectorAll(".game-card").forEach(button=>{
+  button.addEventListener("click",()=>startGame(button.dataset.game));
+});
+
 refreshRecords();
 
-// 1) Memory: match pairs of 3D shapes.
+// 1) بازی حافظه
 function memoryGame(){
-  addFloor(10);state.camera.position.set(0,9,10);
-  const symbols=["sphere","cone","torus","octa","cylinder","box"],deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
+  addFloor(10);
+  const symbols=["sphere","cone","torus","octa","cylinder","box"];
+  const deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
   let opened=[],matched=0,moves=0;
+
   function tokenShape(type,x,y,z){
     let geometry;
     if(type==="sphere")geometry=new THREE.SphereGeometry(.34,20,16);
@@ -251,16 +408,43 @@ function memoryGame(){
     else if(type==="cylinder")geometry=new THREE.CylinderGeometry(.27,.27,.65,20);
     else geometry=new THREE.BoxGeometry(.55,.55,.55);
     const palette=[mats.cyan,mats.pink,mats.gold,mats.green,mats.purple,mats.stone];
-    const mesh=new THREE.Mesh(geometry,palette[symbols.indexOf(type)]);mesh.position.set(x,y,z);mesh.castShadow=true;return addObject(mesh);
+    const mesh=new THREE.Mesh(geometry,palette[symbols.indexOf(type)]);
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    return addObject(mesh);
   }
+
   deck.forEach((type,index)=>{
     const x=(index%4-1.5)*1.9,z=(Math.floor(index/4)-1)*2.1;
     const tile=addCube(x,.12,z,"purple",(object)=>{
       if(state.finished||object.userData.matched||opened.some(item=>item.tile===object)||opened.length===2)return;
-      object.material=mats.gold;const token=tokenShape(type,x,.85,z);opened.push({tile:object,token,type});
-      if(opened.length===2){moves++;
-        if(opened[0].type===opened[1].type){opened.forEach(item=>{item.tile.userData.matched=true;item.tile.material=mats.green;});opened=[];matched++;say(`جفت‌ها: ${matched} از ۶ | حرکت‌ها: ${moves}`);if(matched===6){state.score=Math.max(1,100-moves);endGame("آفرین! همه‌ی شکل‌ها را پیدا کردی.");}}
-        else{const pair=[...opened];addTimeout(()=>{if(state.mode!=="memory")return;pair.forEach(item=>{item.tile.material=mats.purple;state.scene.remove(item.token);state.objects=state.objects.filter(o=>o!==item.token);});opened=[];},850);}
+      object.material=mats.gold;
+      const token=tokenShape(type,x,.85,z);
+      opened.push({tile:object,token,type});
+
+      if(opened.length===2){
+        moves++;
+        if(opened[0].type===opened[1].type){
+          opened.forEach(item=>{item.tile.userData.matched=true;item.tile.material=mats.green;});
+          opened=[];
+          matched++;
+          say(`جفت‌ها: ${matched} از ۶ | حرکت‌ها: ${moves}`);
+          if(matched===6){
+            state.score=Math.max(1,100-moves);
+            endGame("آفرین! همه‌ی شکل‌ها را پیدا کردی.");
+          }
+        }else{
+          const pair=[...opened];
+          addTimeout(()=>{
+            if(state.mode!=="memory")return;
+            pair.forEach(item=>{
+              item.tile.material=mats.purple;
+              state.scene.remove(item.token);
+              state.objects=state.objects.filter(o=>o!==item.token);
+            });
+            opened=[];
+          },850);
+        }
       }
     },1.35,.3,1.45);
     tile.userData.symbol=type;
@@ -268,198 +452,529 @@ function memoryGame(){
   say("روی ۱۲ کاشی سه‌بعدی کلیک کن و جفت‌های مشابه را پیدا کن.");
 }
 
-// 2) Reaction timer: red target becomes green after a random delay.
+// 2) سرعت واکنش
 function reactionGame(){
-  addFloor(9);state.camera.position.set(0,5,8);
+  addFloor(9);
   const target=addSphere(0,1.2,0,"red",()=>{
     if(state.finished)return;
-    if(!target.userData.ready){say("زود کلیک کردی! این بار صبر کن تا هدف سبز شود.");return;}
-    const ms=Date.now()-target.userData.started;state.score=Math.max(1,1000-ms);endGame(`زمان واکنش: ${ms} میلی‌ثانیه. امتیاز: ${state.score}`);
+    if(!target.userData.ready){
+      say("زود کلیک کردی! این بار صبر کن تا هدف سبز شود.");
+      return;
+    }
+    const ms=Date.now()-target.userData.started;
+    state.score=Math.max(1,1000-ms);
+    endGame(`زمان واکنش: ${ms} میلی‌ثانیه. امتیاز: ${state.score}`);
   },.8);
+
   say("منتظر بمان؛ وقتی کره سبز شد سریع روی آن کلیک کن.");
-  addTimeout(()=>{if(state.mode!=="reaction"||state.finished)return;target.material=mats.green;target.userData.ready=true;target.userData.started=Date.now();say("الان کلیک کن!");},1300+Math.random()*2800);
+  addTimeout(()=>{
+    if(state.mode!=="reaction"||state.finished)return;
+    target.material=mats.green;
+    target.userData.ready=true;
+    target.userData.started=Date.now();
+    say("الان کلیک کن!");
+  },1300+Math.random()*2800);
 }
 
-// 3) Number guessing, with a 3D display of the attempt count.
+// 3) حدس عدد
 function guessGame(){
-  addFloor(8);state.camera.position.set(0,6,9);const secret=1+Math.floor(Math.random()*100);let attempts=0;
+  addFloor(8);
+  const secret=1+Math.floor(Math.random()*100);
+  let attempts=0;
+
   for(let i=0;i<7;i++)addCube((i-3)*1.05,.45,-1,"purple",null,.72,.72,.72);
   say("یک عدد بین ۱ تا ۱۰۰ حدس بزن.");
+
   controlsBox.innerHTML='<input id="guess-input" type="number" min="1" max="100" placeholder="عدد"><button class="action" id="guess-button">بررسی حدس</button>';
+
   $("#guess-button").addEventListener("click",()=>{
-    const value=Number($("#guess-input").value);if(!Number.isInteger(value)||value<1||value>100){say("یک عدد صحیح بین ۱ تا ۱۰۰ وارد کن.");return;}
-    attempts++;if(value===secret){state.score=Math.max(1,101-attempts);endGame(`درست حدس زدی! تعداد تلاش‌ها: ${attempts}. امتیاز: ${state.score}`);}
-    else say(value<secret?"عدد مخفی بزرگ‌تر است.":"عدد مخفی کوچک‌تر است.");
+    const value=Number($("#guess-input").value);
+    if(!Number.isInteger(value)||value<1||value>100){
+      say("یک عدد صحیح بین ۱ تا ۱۰۰ وارد کن.");
+      return;
+    }
+    attempts++;
+    if(value===secret){
+      state.score=Math.max(1,101-attempts);
+      endGame(`درست حدس زدی! تعداد تلاش‌ها: ${attempts}. امتیاز: ${state.score}`);
+    }else{
+      say(value<secret?"عدد مخفی بزرگ‌تر است.":"عدد مخفی کوچک‌تر است.");
+    }
   });
 }
 
-// 4) Tic-tac-toe with 3D X and O pieces.
+// 4) دوز سه‌بعدی
 function ticTacToe(){
-  addFloor(7);state.camera.position.set(0,7,8);
-  const board=Array(9).fill(""),wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let turn="X",winsForPlayer=Number(localStorage.getItem("amtr3d-ttt")||0);
-  function putX(x,z){const a=addCube(x,.8,z,"cyan",null,.85,.13,.13);a.rotation.y=Math.PI/4;const b=addCube(x,.8,z,"cyan",null,.85,.13,.13);b.rotation.y=-Math.PI/4;}
-  function putO(x,z){const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.11,12,30),mats.pink);ring.position.set(x,.85,z);ring.castShadow=true;addObject(ring);}
+  addFloor(7);
+  const board=Array(9).fill("");
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let turn="X",winsForPlayer=Number(localStorage.getItem("amtr3d-ttt")||0);
+
+  function putX(x,z){
+    const a=addCube(x,.8,z,"cyan",null,.85,.13,.13);
+    a.rotation.y=Math.PI/4;
+    const b=addCube(x,.8,z,"cyan",null,.85,.13,.13);
+    b.rotation.y=-Math.PI/4;
+  }
+
+  function putO(x,z){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.11,12,30),mats.pink);
+    ring.position.set(x,.85,z);
+    ring.castShadow=true;
+    addObject(ring);
+  }
+
   for(let i=0;i<9;i++){
     const x=(i%3-1)*1.8,z=(Math.floor(i/3)-1)*1.8;
     addCube(x,.08,z,"stone",()=>{
-      if(state.finished||board[i])return;board[i]=turn;if(turn==="X")putX(x,z);else putO(x,z);
-      if(wins.some(line=>line.every(n=>board[n]===turn))){if(turn==="X"){winsForPlayer++;localStorage.setItem("amtr3d-ttt",String(winsForPlayer));state.score=winsForPlayer;}endGame(turn+" برنده شد!");}
-      else if(board.every(Boolean))endGame("بازی مساوی شد!");else{turn=turn==="X"?"O":"X";say("نوبت بازیکن "+turn);}
+      if(state.finished||board[i])return;
+      board[i]=turn;
+      if(turn==="X")putX(x,z);else putO(x,z);
+
+      if(wins.some(line=>line.every(n=>board[n]===turn))){
+        if(turn==="X"){
+          winsForPlayer++;
+          localStorage.setItem("amtr3d-ttt",String(winsForPlayer));
+          state.score=winsForPlayer;
+        }
+        endGame(turn+" برنده شد!");
+      }else if(board.every(Boolean)){
+        endGame("بازی مساوی شد!");
+      }else{
+        turn=turn==="X"?"O":"X";
+        say("نوبت بازیکن "+turn);
+      }
     },1.55,.2,1.55);
   }
   say("بازیکن X با فیروزه‌ای و بازیکن O با صورتی بازی می‌کند.");
 }
 
-// 5) Target practice.
+// 5) نشانه‌گیری
 function targetGame(){
-  addFloor(12);state.camera.position.set(0,8,12);let time=20;
-  function spawnTarget(){if(state.finished)return;const x=(Math.random()-.5)*8,z=(Math.random()-.5)*5,y=1+Math.random()*2;const target=addSphere(x,y,z,"pink",object=>{if(state.finished)return;state.score++;state.scene.remove(object);state.objects=state.objects.filter(o=>o!==object);state.pickables=state.pickables.filter(o=>o!==object);say(`امتیاز: ${state.score} | زمان: ${time}`);spawnTarget();},.38);target.userData.bob=Math.random()*6;target.userData.baseY=y;}
+  addFloor(12);
+  let time=20;
+
+  function spawnTarget(){
+    if(state.finished)return;
+    const x=(Math.random()-.5)*8,z=(Math.random()-.5)*5,y=1+Math.random()*2;
+    const target=addSphere(x,y,z,"pink",object=>{
+      if(state.finished)return;
+      state.score++;
+      state.scene.remove(object);
+      state.objects=state.objects.filter(o=>o!==object);
+      state.pickables=state.pickables.filter(o=>o!==object);
+      say(`امتیاز: ${state.score} | زمان: ${time}`);
+      spawnTarget();
+    },.38);
+    target.userData.bob=Math.random()*6;
+    target.userData.baseY=y;
+  }
+
   for(let i=0;i<4;i++)spawnTarget();
-  state.update=()=>{state.objects.forEach(o=>{if(o.userData.bob!==undefined)o.position.y=o.userData.baseY+Math.sin(performance.now()*.003+o.userData.bob)*.22;});};
-  addTimer(()=>{time--;if(time<=0)endGame(`زمان تمام شد! امتیاز: ${state.score}`);else say(`امتیاز: ${state.score} | زمان: ${time} ثانیه`);},1000);
+  state.update=()=>{
+    state.objects.forEach(o=>{
+      if(o.userData.bob!==undefined){
+        o.position.y=o.userData.baseY+Math.sin(performance.now()*.003+o.userData.bob)*.22;
+      }
+    });
+  };
+
+  addTimer(()=>{
+    time--;
+    if(time<=0)endGame(`زمان تمام شد! امتیاز: ${state.score}`);
+    else say(`امتیاز: ${state.score} | زمان: ${time} ثانیه`);
+  },1000);
+
   say("روی کره‌های هدف کلیک کن؛ ۲۰ ثانیه فرصت داری.");
 }
 
-// 6) Floating balloons.
+// 6) بادکنک‌های شناور
 function balloonGame(){
-  addFloor(12);state.camera.position.set(0,8,12);let time=20;
-  function spawnBalloon(){if(state.finished)return;const x=(Math.random()-.5)*8,z=(Math.random()-.5)*6,y=.6+Math.random()*1.7;const group=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),mats.pink);body.scale.set(.82,1.12,.82);group.add(body);const knot=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,12),mats.pink);knot.position.y=-.52;knot.rotation.x=Math.PI;group.add(knot);group.position.set(x,y,z);group.userData.float=true;group.userData.baseY=y;group.userData.floatPhase=Math.random()*6;group.userData.onPick=()=>{if(state.finished)return;state.score++;state.scene.remove(group);state.objects=state.objects.filter(o=>o!==group);state.pickables=state.pickables.filter(o=>o!==group);say(`بادکنک‌ها: ${state.score} | زمان: ${time}`);spawnBalloon();};addObject(group,group.userData.onPick);}
+  addFloor(12);
+  let time=20;
+
+  function spawnBalloon(){
+    if(state.finished)return;
+    const x=(Math.random()-.5)*8,z=(Math.random()-.5)*6,y=.6+Math.random()*1.7;
+    const group=new THREE.Group();
+    const body=new THREE.Mesh(new THREE.SphereGeometry(.42,20,16),mats.pink);
+    body.scale.set(.82,1.12,.82);
+    group.add(body);
+
+    const knot=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,12),mats.pink);
+    knot.position.y=-.52;
+    knot.rotation.x=Math.PI;
+    group.add(knot);
+
+    group.position.set(x,y,z);
+    group.userData.float=true;
+    group.userData.baseY=y;
+    group.userData.floatPhase=Math.random()*6;
+
+    group.userData.onPick=()=>{
+      if(state.finished)return;
+      state.score++;
+      state.scene.remove(group);
+      state.objects=state.objects.filter(o=>o!==group);
+      state.pickables=state.pickables.filter(o=>o!==group);
+      say(`بادکنک‌ها: ${state.score} | زمان: ${time}`);
+      spawnBalloon();
+    };
+    addObject(group,group.userData.onPick);
+  }
+
   for(let i=0;i<5;i++)spawnBalloon();
-  state.update=()=>state.objects.forEach(o=>{if(o.userData.float)o.position.y=o.userData.baseY+Math.sin(performance.now()*.002+o.userData.floatPhase)*.35;});
-  addTimer(()=>{time--;if(time<=0)endGame(`پایان بازی! تعداد بادکنک‌ها: ${state.score}`);else say(`ترکاندن بادکنک‌ها: ${state.score} | زمان: ${time}`);},1000);
+
+  state.update=()=>{
+    state.objects.forEach(o=>{
+      if(o.userData.float){
+        o.position.y=o.userData.baseY+Math.sin(performance.now()*.002+o.userData.floatPhase)*.35;
+      }
+    });
+  };
+
+  addTimer(()=>{
+    time--;
+    if(time<=0)endGame(`پایان بازی! تعداد بادکنک‌ها: ${state.score}`);
+    else say(`ترکاندن بادکنک‌ها: ${state.score} | زمان: ${time}`);
+  },1000);
+
   say("روی بادکنک‌های سه‌بعدی کلیک کن و آن‌ها را بترکان.");
 }
 
-// 7) Dodge falling blocks.
+// 7) جاخالی
 function dodgeGame(){
-  addFloor(12);state.camera.position.set(0,9,12);
-  const player=addCube(0,.5,3,"cyan",null,.9,.9,.9);let obstacles=[],elapsed=0,spawnClock=0;
-  state.pointerMove=(event,nx)=>{player.position.x=THREE.MathUtils.clamp((nx-.5)*9,-4.5,4.5);};
+  addFloor(12);
+  const player=addCube(0,.5,3,"cyan",null,.9,.9,.9);
+  let obstacles=[],elapsed=0,spawnClock=0;
+
+  state.pointerMove=(event,nx)=>{
+    player.position.x=THREE.MathUtils.clamp((nx-.5)*9,-4.5,4.5);
+  };
+
   state.update=dt=>{
     if(state.keys.ArrowLeft||state.keys.a)player.position.x-=dt*5;
     if(state.keys.ArrowRight||state.keys.d)player.position.x+=dt*5;
     player.position.x=THREE.MathUtils.clamp(player.position.x,-4.5,4.5);
-    elapsed+=dt;spawnClock+=dt;state.score=Math.floor(elapsed*10);
-    if(spawnClock>.85){spawnClock=0;const obstacle=addCube((Math.random()-.5)*8,.55,-6,"pink",null,.9,.9,.9);obstacles.push(obstacle);}
-    for(const obstacle of obstacles){obstacle.position.z+=dt*5.2;if(Math.abs(obstacle.position.z-player.position.z)<.75&&Math.abs(obstacle.position.x-player.position.x)<.8){endGame(`برخورد کردی! امتیاز بقا: ${state.score}`);break;}}
-    obstacles=obstacles.filter(o=>{if(o.position.z>7){state.scene.remove(o);state.objects=state.objects.filter(v=>v!==o);return false;}return true;});
+    elapsed+=dt;
+    spawnClock+=dt;
+    state.score=Math.floor(elapsed*10);
+
+    if(spawnClock>.85){
+      spawnClock=0;
+      const obstacle=addCube((Math.random()-.5)*8,.55,-6,"pink",null,.9,.9,.9);
+      obstacles.push(obstacle);
+    }
+
+    for(const obstacle of obstacles){
+      obstacle.position.z+=dt*5.2;
+      if(Math.abs(obstacle.position.z-player.position.z)<.75&&Math.abs(obstacle.position.x-player.position.x)<.8){
+        endGame(`برخورد کردی! امتیاز بقا: ${state.score}`);
+        break;
+      }
+    }
+
+    obstacles=obstacles.filter(o=>{
+      if(o.position.z>7){
+        state.scene.remove(o);
+        state.objects=state.objects.filter(v=>v!==o);
+        return false;
+      }
+      return true;
+    });
+
     if(!state.finished)say(`زمان بقا: ${elapsed.toFixed(1)} ثانیه | با کلیدهای چپ و راست یا حرکت انگشت جابه‌جا شو.`);
   };
+
   say("از مکعب‌های صورتی جاخالی بده. با کلیدهای چپ و راست یا حرکت انگشت کنترل کن.");
 }
 
-// 8) Pong on a 3D table.
+// 8) پینگ‌پنگ سه‌بعدی
 function pongGame(){
-  state.camera.position.set(0,9,12);
-state.camera.lookAt(0,0,0);
-addFloor(12);
-  const player=addCube(0,.45,4,"cyan",null,2,.35,.55),opponent=addCube(0,.45,-4,"pink",null,2,.35,.55),ball=addSphere(0,.5,0,"gold",null,.28);
+  addFloor(12);
+  const player=addCube(0,.45,4,"cyan",null,2,.35,.55);
+  const opponent=addCube(0,.45,-4,"pink",null,2,.35,.55);
+  const ball=addSphere(0,.5,0,"gold",null,.28);
   let vx=3.4,vz=4.2,playerPoints=0,opponentPoints=0;
-  state.pointerMove=(event,nx)=>{player.position.x=THREE.MathUtils.clamp((nx-.5)*9,-4.2,4.2);};
-  function resetBall(direction){ball.position.set(0,.5,0);vx=(Math.random()-.5)*3;vz=4.2*direction;}
+
+  state.pointerMove=(event,nx)=>{
+    player.position.x=THREE.MathUtils.clamp((nx-.5)*9,-4.2,4.2);
+  };
+
+  function resetBall(direction){
+    ball.position.set(0,.5,0);
+    vx=(Math.random()-.5)*3;
+    vz=4.2*direction;
+  }
+
   state.update=dt=>{
-    ball.position.x+=vx*dt;ball.position.z+=vz*dt;
+    ball.position.x+=vx*dt;
+    ball.position.z+=vz*dt;
+
     if(ball.position.x>5||ball.position.x< -5)vx*=-1;
     opponent.position.x+=(ball.position.x-opponent.position.x)*Math.min(1,dt*1.7);
-    if(vz>0&&ball.position.z>3.55&&Math.abs(ball.position.x-player.position.x)<1.35){vz=-Math.abs(vz);vx+=(ball.position.x-player.position.x)*1.4;}
-    if(vz<0&&ball.position.z< -3.55&&Math.abs(ball.position.x-opponent.position.x)<1.35)vz=Math.abs(vz);
-    if(ball.position.z>5.3){opponentPoints++;say(`تو ${playerPoints} - حریف ${opponentPoints}`);resetBall(-1);}
-    if(ball.position.z< -5.3){playerPoints++;state.score=playerPoints;say(`تو ${playerPoints} - حریف ${opponentPoints}`);resetBall(1);}
-    if(playerPoints>=5||opponentPoints>=5)endGame(playerPoints>=5?"برنده شدی! 🎉":"حریف برنده شد. دوباره تلاش کن!");
+
+    if(vz>0&&ball.position.z>3.55&&Math.abs(ball.position.x-player.position.x)<1.35){
+      vz=-Math.abs(vz);
+      vx+=(ball.position.x-player.position.x)*1.4;
+    }
+
+    if(vz<0&&ball.position.z< -3.55&&Math.abs(ball.position.x-opponent.position.x)<1.35){
+      vz=Math.abs(vz);
+    }
+
+    if(ball.position.z>5.3){
+      opponentPoints++;
+      say(`تو ${playerPoints} - حریف ${opponentPoints}`);
+      resetBall(-1);
+    }
+
+    if(ball.position.z< -5.3){
+      playerPoints++;
+      state.score=playerPoints;
+      say(`تو ${playerPoints} - حریف ${opponentPoints}`);
+      resetBall(1);
+    }
+
+    if(playerPoints>=5||opponentPoints>=5){
+      endGame(playerPoints>=5?"برنده شدی! 🎉":"حریف برنده شد. دوباره تلاش کن!");
+    }
   };
+
   say("راکت آبی را با ماوس یا انگشت حرکت بده. هرکس زودتر به ۵ امتیاز برسد برنده است.");
 }
 
-// 9) 3D brick breaker.
+// 9) شکستن بلوک‌ها
 function breakoutGame(){
-  addFloor(13);state.camera.position.set(0,10,12);
-  const paddle=addCube(0,.42,4,"cyan",null,2,.35,.58),ball=addSphere(0,.55,2,"gold",null,.27),bricks=[];
+  addFloor(13);
+  const paddle=addCube(0,.42,4,"cyan",null,2,.35,.58);
+  const ball=addSphere(0,.55,2,"gold",null,.27);
+  const bricks=[];
   let vx=3.1,vz=-4.1,lives=3;
-  for(let row=0;row<3;row++)for(let col=0;col<7;col++){
-    const brick=addCube((col-3)*1.45,.45,-3-row*.9,["pink","purple","green"][row],null,1.15,.55,.55);bricks.push(brick);
-    brick.userData.break=true;
+
+  for(let row=0;row<3;row++){
+    for(let col=0;col<7;col++){
+      const brick=addCube((col-3)*1.45,.45,-3-row*.9,["pink","purple","green"][row],null,1.15,.55,.55);
+      bricks.push(brick);
+      brick.userData.break=true;
+    }
   }
-  state.pointerMove=(event,nx)=>{paddle.position.x=THREE.MathUtils.clamp((nx-.5)*10,-4.4,4.4);};
+
+  state.pointerMove=(event,nx)=>{
+    paddle.position.x=THREE.MathUtils.clamp((nx-.5)*10,-4.4,4.4);
+  };
+
   state.update=dt=>{
-    ball.position.x+=vx*dt;ball.position.z+=vz*dt;
+    ball.position.x+=vx*dt;
+    ball.position.z+=vz*dt;
+
     if(ball.position.x>5.7||ball.position.x< -5.7)vx*=-1;
     if(ball.position.z< -5.4)vz=Math.abs(vz);
-    if(vz>0&&ball.position.z>3.4&&Math.abs(ball.position.x-paddle.position.x)<1.45){vz=-Math.abs(vz);vx+=(ball.position.x-paddle.position.x)*.8;}
-    for(const brick of bricks){if(brick.userData.break&&Math.abs(ball.position.x-brick.position.x)<.8&&Math.abs(ball.position.z-brick.position.z)<.48){brick.userData.break=false;state.scene.remove(brick);vx*=1.01;vz=Math.abs(vz);state.score++;break;}}
-    if(ball.position.z>6){lives--;if(lives<=0)endGame(`تمام شد! امتیاز: ${state.score}`);else{ball.position.set(0,.55,2);vz=-4.1;vx=3.1;say(`جان باقی‌مانده: ${lives} | امتیاز: ${state.score}`);}}
-    if(bricks.every(b=>!b.userData.break))endGame(`همه‌ی بلوک‌ها را شکستی! امتیاز: ${state.score}`);
+
+    if(vz>0&&ball.position.z>3.4&&Math.abs(ball.position.x-paddle.position.x)<1.45){
+      vz=-Math.abs(vz);
+      vx+=(ball.position.x-paddle.position.x)*.8;
+    }
+
+    for(const brick of bricks){
+      if(brick.userData.break&&Math.abs(ball.position.x-brick.position.x)<.8&&Math.abs(ball.position.z-brick.position.z)<.48){
+        brick.userData.break=false;
+        state.scene.remove(brick);
+        vx*=1.01;
+        vz=Math.abs(vz);
+        state.score++;
+        break;
+      }
+    }
+
+    if(ball.position.z>6){
+      lives--;
+      if(lives<=0)endGame(`تمام شد! امتیاز: ${state.score}`);
+      else{
+        ball.position.set(0,.55,2);
+        vz=-4.1;
+        vx=3.1;
+        say(`جان باقی‌مانده: ${lives} | امتیاز: ${state.score}`);
+      }
+    }
+
+    if(bricks.every(b=>!b.userData.break)){
+      endGame(`همه‌ی بلوک‌ها را شکستی! امتیاز: ${state.score}`);
+    }
+
     if(!state.finished)say(`امتیاز: ${state.score} | جان: ${lives}`);
   };
+
   say("با ماوس یا انگشت راکت آبی را حرکت بده و بلوک‌ها را بشکن.");
 }
 
-// 10) Snake on a 3D grid.
+// 10) مار سه‌بعدی
 let snakeDirectionValue={x:1,z:0};
+
 function snakeDirection(key){
-  const dirs={ArrowUp:{x:0,z:-1},ArrowDown:{x:0,z:1},ArrowLeft:{x:-1,z:0},ArrowRight:{x:1,z:0}};const next=dirs[key];
-  if(next&&!(next.x===-snakeDirectionValue.x&&next.z===-snakeDirectionValue.z))snakeDirectionValue=next;
+  const dirs={
+    ArrowUp:{x:0,z:-1},
+    ArrowDown:{x:0,z:1},
+    ArrowLeft:{x:-1,z:0},
+    ArrowRight:{x:1,z:0}
+  };
+  const next=dirs[key];
+  if(next&&!(next.x===-snakeDirectionValue.x&&next.z===-snakeDirectionValue.z)){
+    snakeDirectionValue=next;
+  }
 }
+
 function snakeGame(){
-  addFloor(12);state.camera.position.set(0,11,12);snakeDirectionValue={x:1,z:0};
-  let body=[{x:0,z:0},{x:-1,z:0},{x:-2,z:0}],food={x:2,z:2},bodyMeshes=[],foodMesh=null;
+  addFloor(12);
+  snakeDirectionValue={x:1,z:0};
+
+  let body=[{x:0,z:0},{x:-1,z:0},{x:-2,z:0}];
+  let food={x:2,z:2},bodyMeshes=[],foodMesh=null;
+
   function redraw(){
-    bodyMeshes.forEach(mesh=>{state.scene.remove(mesh);state.objects=state.objects.filter(o=>o!==mesh);});bodyMeshes=[];
-    body.forEach((part,index)=>bodyMeshes.push(addCube(part.x,.42,part.z,index===0?"cyan":"green",null,.85,.75,.85)));
-    if(foodMesh){state.scene.remove(foodMesh);state.objects=state.objects.filter(o=>o!==foodMesh);}
+    bodyMeshes.forEach(mesh=>{
+      state.scene.remove(mesh);
+      state.objects=state.objects.filter(o=>o!==mesh);
+    });
+    bodyMeshes=[];
+
+    body.forEach((part,index)=>{
+      bodyMeshes.push(addCube(part.x,.42,part.z,index===0?"cyan":"green",null,.85,.75,.85));
+    });
+
+    if(foodMesh){
+      state.scene.remove(foodMesh);
+      state.objects=state.objects.filter(o=>o!==foodMesh);
+    }
     foodMesh=addSphere(food.x,.55,food.z,"gold",null,.35);
   }
-  function newFood(){let attempts=0;do{food={x:Math.floor(Math.random()*9)-4,z:Math.floor(Math.random()*9)-4};attempts++;}while(body.some(p=>p.x===food.x&&p.z===food.z)&&attempts<100);}
+
+  function newFood(){
+    let attempts=0;
+    do{
+      food={x:Math.floor(Math.random()*9)-4,z:Math.floor(Math.random()*9)-4};
+      attempts++;
+    }while(body.some(p=>p.x===food.x&&p.z===food.z)&&attempts<100);
+  }
+
   redraw();
+
   addTimer(()=>{
     if(state.finished)return;
-    const head={x:body[0].x+snakeDirectionValue.x,z:body[0].z+snakeDirectionValue.z};
-    if(Math.abs(head.x)>5||Math.abs(head.z)>5||body.some(part=>part.x===head.x&&part.z===head.z)){endGame(`بازی تمام شد! امتیاز: ${state.score}`);return;}
+    const head={
+      x:body[0].x+snakeDirectionValue.x,
+      z:body[0].z+snakeDirectionValue.z
+    };
+
+    if(Math.abs(head.x)>5||Math.abs(head.z)>5||body.some(part=>part.x===head.x&&part.z===head.z)){
+      endGame(`بازی تمام شد! امتیاز: ${state.score}`);
+      return;
+    }
+
     body.unshift(head);
-    if(head.x===food.x&&head.z===food.z){state.score++;newFood();}else body.pop();
-    redraw();say(`امتیاز: ${state.score} | با کلیدهای جهت‌نما حرکت کن.`);
+    if(head.x===food.x&&head.z===food.z){
+      state.score++;
+      newFood();
+    }else{
+      body.pop();
+    }
+
+    redraw();
+    say(`امتیاز: ${state.score} | با کلیدهای جهت‌نما حرکت کن.`);
   },430);
+
   say("با کلیدهای جهت‌نمای صفحه‌کلید حرکت کن.");
 }
 
-// 11) Block World: click a block to add beside it; right-click to remove.
+// 11) دنیای بلوکی
 function blockWorld(){
-  state.camera.position.set(9,10,12);state.orbit.enabled=true;state.orbit.target.set(0,0,0);state.orbit.update();
-  const materialButtons=[{id:"grass",label:"🌿 چمن"},{id:"stone",label:"🪨 سنگ"},{id:"wood",label:"🪵 چوب"},{id:"gold",label:"🟨 طلا"}];
-  controlsBox.innerHTML=materialButtons.map(item=>`<button class="action ${item.id==="grass"?"":"secondary"}" data-material="${item.id}">${item.label}</button>`).join("");
-  controlsBox.querySelectorAll("[data-material]").forEach(button=>button.addEventListener("click",()=>{
-    state.worldMaterial=button.dataset.material;controlsBox.querySelectorAll("[data-material]").forEach(b=>b.classList.toggle("secondary",b!==button));say("جنس بلوک انتخاب‌شده: "+button.textContent);
-  }));
-  const groundMaterial=new THREE.MeshBasicMaterial({color:0x9bd58c,transparent:true,opacity:.18,side:THREE.DoubleSide});
-  worldGround=new THREE.Mesh(new THREE.PlaneGeometry(200,200),groundMaterial);worldGround.rotation.x=-Math.PI/2;worldGround.position.y=-.51;addObject(worldGround,worldGroundPick);
-  for(let x=-3;x<=3;x++)for(let z=-3;z<=3;z++)addWorldBlock(x,0,z,"grass");
-  // two simple trees to make the world look less empty
+  // دوربین این بازی نیز از تنظیم مرکزی استفاده می‌کند.
+  const materialButtons=[
+    {id:"grass",label:"🌿 چمن"},
+    {id:"stone",label:"🪨 سنگ"},
+    {id:"wood",label:"🪵 چوب"},
+    {id:"gold",label:"🟨 طلا"}
+  ];
+
+  controlsBox.innerHTML=materialButtons.map(item=>
+    `<button class="action ${item.id==="grass"?"":"secondary"}" data-material="${item.id}">${item.label}</button>`
+  ).join("");
+
+  controlsBox.querySelectorAll("[data-material]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      state.worldMaterial=button.dataset.material;
+      controlsBox.querySelectorAll("[data-material]").forEach(b=>{
+        b.classList.toggle("secondary",b!==button);
+      });
+      say("جنس بلوک انتخاب‌شده: "+button.textContent);
+    });
+  });
+
+  const groundMaterial=new THREE.MeshBasicMaterial({
+    color:0x9bd58c,
+    transparent:true,
+    opacity:.18,
+    side:THREE.DoubleSide
+  });
+
+  worldGround=new THREE.Mesh(new THREE.PlaneGeometry(200,200),groundMaterial);
+  worldGround.rotation.x=-Math.PI/2;
+  worldGround.position.y=-.51;
+  addObject(worldGround,worldGroundPick);
+
+  for(let x=-3;x<=3;x++){
+    for(let z=-3;z<=3;z++){
+      addWorldBlock(x,0,z,"grass");
+    }
+  }
+
+  // دو درخت در دنیای بازی
   for(const [x,z] of [[-2,-2],[2,2]]){
     for(let y=1;y<=2;y++)addWorldBlock(x,y,z,"wood");
-    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)addWorldBlock(x+dx,3,z+dz,"green");
+    for(let dx=-1;dx<=1;dx++){
+      for(let dz=-1;dz<=1;dz++)addWorldBlock(x+dx,3,z+dz,"green");
+    }
   }
+
   say("روی زمین یا کنار یک بلوک کلیک کن تا بسازی؛ کلیک راست بلوک را حذف می‌کند. با کشیدن ماوس دوربین را بچرخان.");
 }
+
 function addWorldBlock(x,y,z,material){
   const block=addCube(x,y,z,material,null,1,1,1);
   block.userData.worldBlock=true;
+
   block.userData.onPick=(object,event,hit)=>{
-    if(event.button===2){state.scene.remove(object);state.objects=state.objects.filter(o=>o!==object);state.pickables=state.pickables.filter(o=>o!==object);return;}
+    if(event.button===2){
+      state.scene.remove(object);
+      state.objects=state.objects.filter(o=>o!==object);
+      state.pickables=state.pickables.filter(o=>o!==object);
+      return;
+    }
+
     if(!hit.face)return;
     const normal=hit.face.normal.clone().transformDirection(object.matrixWorld);
-    const pos=object.position.clone().add(new THREE.Vector3(Math.round(normal.x),Math.round(normal.y),Math.round(normal.z)));
+    const pos=object.position.clone().add(
+      new THREE.Vector3(Math.round(normal.x),Math.round(normal.y),Math.round(normal.z))
+    );
     placeWorldBlock(pos.x,pos.y,pos.z);
   };
+
   state.pickables.push(block);
   return block;
 }
+
 function placeWorldBlock(x,y,z){
   if(y<0||y>18||Math.abs(x)>35||Math.abs(z)>35)return;
-  const exists=state.objects.some(o=>o.userData.worldBlock&&o.position.x===x&&o.position.y===y&&o.position.z===z);
+  const exists=state.objects.some(o=>
+    o.userData.worldBlock&&o.position.x===x&&o.position.y===y&&o.position.z===z
+  );
   if(!exists)addWorldBlock(x,y,z,state.worldMaterial);
 }
+
 function worldGroundPick(object,event,hit){
   if(event.button===2)return;
-  const x=Math.round(hit.point.x),z=Math.round(hit.point.z);placeWorldBlock(x,0,z);
+  const x=Math.round(hit.point.x),z=Math.round(hit.point.z);
+  placeWorldBlock(x,0,z);
 }
 </script>
 </body>

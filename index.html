@@ -350,7 +350,9 @@ function dodgeGame(){
 
 // 8) Pong on a 3D table.
 function pongGame(){
-  addFloor(12);state.camera.position.set(0,9,12);
+  state.camera.position.set(0,9,12);
+state.camera.lookAt(0,0,0);
+addFloor(12);
   const player=addCube(0,.45,4,"cyan",null,2,.35,.55),opponent=addCube(0,.45,-4,"pink",null,2,.35,.55),ball=addSphere(0,.5,0,"gold",null,.28);
   let vx=3.4,vz=4.2,playerPoints=0,opponentPoints=0;
   state.pointerMove=(event,nx)=>{player.position.x=THREE.MathUtils.clamp((nx-.5)*9,-4.2,4.2);};

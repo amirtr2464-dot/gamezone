@@ -2,605 +2,844 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>GameZone Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEZONE PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
 <style>
+:root{
+ --red:#ff321c;
+ --orange:#ff7628;
+ --gold:#ffc15c;
+ --dark:#090909;
+ --panel:#171313;
+ --muted:#b9aaa1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#f4f7ff;font-family:Tahoma,Arial,sans-serif}
-header{text-align:center;padding:22px;background:linear-gradient(120deg,#171c45,#102d48);border-bottom:2px solid #35dfff}
-h1{margin:0;color:#40e7ff;font-size:32px;text-shadow:0 0 18px #25cfff}
-header p{color:#b7c8e8;margin:9px 0 0}
-main{max-width:1200px;margin:auto;padding:14px}
-.layout{display:grid;grid-template-columns:270px 1fr;gap:14px}
-.panel,.gamebox{background:#111a30;border:1px solid #293d68;border-radius:17px;padding:14px}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:70vh;overflow:auto}
-button{cursor:pointer;color:white;background:#1a2b4d;border:1px solid #405b8a;border-radius:10px;padding:11px;font-size:13px}
-button:active{transform:scale(.97)}
-.games button.active{background:linear-gradient(120deg,#08799c,#6043a4);border-color:#45eaff}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-h2{font-size:19px;margin:0}
-.stats{display:flex;gap:7px;flex-wrap:wrap}
-.stat{background:#080f22;border:1px solid #293d68;border-radius:8px;padding:8px;font-size:12px;color:#d4e5ff}
-canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#0b1528;border-radius:13px;border:1px solid #344d79;touch-action:none}
-.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
-.control{width:62px;height:55px;font-size:22px;background:#20375f;touch-action:none}
-.action{background:#563d91}
-.hint{font-size:12px;line-height:1.9;color:#aabbdc;margin:12px 3px 0}
-@media(max-width:750px){
-.layout{grid-template-columns:1fr}
-.games{grid-template-columns:repeat(3,1fr);max-height:180px}
-.panel{order:2}.gamebox{order:1}
-main{padding:8px}
-.control{width:66px;height:58px}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% -20%,#64200d 0%,transparent 55%),
+ #090909;
+ color:#fff;
+ font-family:Vazirmatn,sans-serif;
+}
+button{font-family:inherit;cursor:pointer}
+header{
+ position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:14px 5%;
+ background:#0b0909ed;
+ border-bottom:1px solid #6c2c19;
+ backdrop-filter:blur(15px);
+}
+.logo{
+ font-size:27px;font-weight:900;
+ color:var(--orange);
+ text-shadow:0 0 20px #ff431c;
+}
+.logo span{color:white}
+nav{display:flex;gap:10px}
+nav button,.back{
+ color:white;background:#211512;
+ border:1px solid #66321e;
+ border-radius:10px;padding:9px 15px;
+}
+.hero{
+ text-align:center;
+ padding:70px 20px 55px;
+ background:
+ radial-gradient(ellipse at center bottom,#8c260e55,transparent 65%);
+}
+.hero small{color:#ffad6c;font-weight:800}
+.hero h1{
+ font-size:clamp(38px,8vw,75px);
+ margin:12px 0;
+ font-weight:900;
+ text-shadow:0 0 30px #ff421c88;
+}
+.hero h1 span{color:var(--orange)}
+.hero p{
+ color:#d5c3b9;
+ max-width:750px;
+ margin:15px auto 25px;
+ line-height:2.1;
+}
+.primary{
+ background:linear-gradient(110deg,#b92312,#ff7628);
+ border:0;border-radius:12px;
+ color:white;font-weight:900;
+ padding:12px 24px;
+ box-shadow:0 5px 25px #ff431c33;
+}
+.section{padding:25px 5% 60px}
+.section-title{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;gap:10px;
+}
+.section-title h2{font-size:27px}
+.filters{
+ display:flex;gap:8px;
+ flex-wrap:wrap;margin:15px 0 25px;
+}
+.filters button{
+ background:#211613;color:#ddd;
+ border:1px solid #63321e;
+ border-radius:30px;padding:8px 15px;
+}
+.filters button.active{
+ background:linear-gradient(100deg,#a92313,#ff6426);
+ color:white;
+}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:18px;
+}
+.game-card{
+ overflow:hidden;
+ background:linear-gradient(145deg,#241a17,#100d0d);
+ border:1px solid #57301f;
+ border-radius:18px;
+ transition:.25s;
+ cursor:pointer;
+}
+.game-card:hover{
+ transform:translateY(-6px);
+ border-color:#ff7136;
+ box-shadow:0 15px 35px #ff481c25;
+}
+.game-art{
+ height:145px;
+ display:grid;place-items:center;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 80%,#ff722c66,transparent 55%),
+ linear-gradient(140deg,#4a2013,#171010);
+}
+.game-art:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#100d0d,transparent 70%);
+}
+.game-art span{
+ font-size:70px;z-index:1;
+ filter:drop-shadow(0 10px 12px #000);
+}
+.game-info{padding:14px}
+.game-info h3{margin:0 0 5px}
+.game-info p{
+ color:var(--muted);
+ font-size:12px;line-height:1.8;
+ min-height:42px;
+}
+.game-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:12px;
+}
+.category{
+ color:#ffb477;background:#4a2116;
+ padding:5px 9px;border-radius:8px;
+ font-size:11px;
+}
+.play{
+ border:0;border-radius:9px;
+ background:linear-gradient(110deg,#b92b15,#ff6427);
+ color:white;padding:8px 13px;
+ font-weight:800;
+}
+#gamePage{
+ display:none;max-width:1100px;
+ margin:30px auto;padding:0 15px 60px;
+}
+.game-panel{
+ background:linear-gradient(145deg,#211613,#100d0d);
+ border:1px solid #71371f;
+ border-radius:20px;padding:22px;
+}
+.game-heading{
+ display:flex;align-items:center;
+ gap:18px;flex-wrap:wrap;
+}
+.game-icon{
+ width:90px;height:90px;
+ display:grid;place-items:center;
+ border-radius:18px;
+ background:radial-gradient(circle,#9c3518,#28120c);
+ font-size:55px;
+}
+.game-heading h2{margin:0;font-size:28px}
+.description{color:#cbb9ae;line-height:2}
+.settings{
+ display:flex;gap:12px;
+ flex-wrap:wrap;align-items:end;
+ margin:20px 0;
+}
+.settings label{
+ display:grid;gap:7px;
+ color:#d8c6ba;font-size:13px;
+}
+select{
+ background:#100d0c;color:white;
+ border:1px solid #71402b;
+ border-radius:9px;padding:10px;
+}
+.hud{
+ display:flex;gap:9px;
+ justify-content:space-between;
+ flex-wrap:wrap;margin-bottom:12px;
+}
+.hud span{
+ background:#211612;
+ border:1px solid #593020;
+ border-radius:9px;padding:8px 13px;
+}
+#screen{
+ width:100%;height:480px;
+ display:block;background:#111;
+ border-radius:14px;
+ border:1px solid #69351f;
+ touch-action:none;
+}
+.game-buttons{
+ display:flex;gap:9px;
+ justify-content:center;
+ flex-wrap:wrap;margin-top:13px;
+}
+.game-buttons button{
+ background:#382017;color:white;
+ border:1px solid #82442a;
+ padding:10px 17px;border-radius:10px;
+}
+#message{
+ display:none;text-align:center;
+ padding:20px;background:#1a120f;
+ border:1px solid #884322;
+ border-radius:14px;margin-top:12px;
+}
+.touch{
+ display:flex;justify-content:center;
+ gap:12px;margin-top:12px;
+}
+.touch button{
+ width:60px;height:52px;
+ border:1px solid #8a4829;
+ border-radius:12px;
+ background:#572718;color:white;
+ font-size:22px;touch-action:none;
+}
+footer{
+ border-top:1px solid #392016;
+ text-align:center;color:#99877c;
+ padding:25px;font-size:12px;
+}
+@media(max-width:600px){
+ header{padding:11px 4%}
+ .logo{font-size:20px}
+ nav button{padding:7px 10px;font-size:12px}
+ .hero{padding:45px 15px}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .game-art{height:110px}
+ .game-art span{font-size:52px}
+ .game-info{padding:10px}
+ .game-info h3{font-size:14px}
+ .game-info p{font-size:11px}
+ #screen{height:390px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🎮 GAMEZONE PRO</h1>
-<p>دنیای بازی‌های هیجان‌انگیز</p>
+ <div class="logo">GAMEZONE <span>PRO</span></div>
+ <nav>
+  <button onclick="showHome()">خانه</button>
+  <button onclick="scrollGames()">بازی‌ها</button>
+ </nav>
 </header>
 
-<main>
-<div class="layout">
-<aside class="panel">
-<h3>🎯 انتخاب بازی</h3>
-<div class="games" id="games"></div>
-</aside>
+<main id="homePage">
 
-<section class="gamebox">
-<div class="top">
-<h2 id="title">مسابقه ماشین‌سواری</h2>
-<div class="stats">
-<span class="stat" id="score">امتیاز: ۰</span>
-<span class="stat" id="speed">سرعت: ۰</span>
-<span class="stat" id="record">رکورد: ۰</span>
-</div>
-</div>
-
-<canvas id="screen" width="900" height="506"></canvas>
-
-<div class="controls">
-<button class="control" id="left">◀</button>
-<button class="control" id="down">▼</button>
-<button class="control" id="up">▲</button>
-<button class="control" id="right">▶</button>
-<button class="action" id="restart">شروع دوباره</button>
-</div>
-
-<p class="hint" id="hint">با دکمه‌های جهت‌دار یا کنترل‌های صفحه بازی کن.</p>
+<section class="hero">
+ <small>دنیای رقابت و هیجان</small>
+ <h1>GAMEZONE <span>PRO</span></h1>
+ <p>
+ به دنیای بازی‌های GAMEZONE PRO خوش آمدی.
+ از رانندگی و مسابقه گرفته تا فوتبال، بسکتبال،
+ ماجراجویی و ساخت‌وساز؛ بازی مورد علاقه‌ات را انتخاب کن،
+ مهارتت را ارتقا بده و رکورد جدید ثبت کن.
+ </p>
+ <button class="primary" onclick="scrollGames()">مشاهده بازی‌ها</button>
 </section>
-</div>
+
+<section class="section" id="gamesSection">
+ <div class="section-title">
+  <h2>انتخاب بازی</h2>
+  <span class="category">۱۹ بازی</span>
+ </div>
+ <div class="filters" id="filters"></div>
+ <div class="games" id="games"></div>
+</section>
+
 </main>
 
+<section id="gamePage">
+ <button class="back" onclick="showHome()">← بازگشت به بازی‌ها</button>
+
+ <div class="game-panel">
+  <div class="game-heading">
+   <div class="game-icon" id="gameIcon">🏎️</div>
+   <div>
+    <h2 id="gameTitle"></h2>
+    <span class="category" id="gameCategory"></span>
+   </div>
+  </div>
+
+  <p class="description" id="gameDescription"></p>
+
+  <div class="settings">
+   <label>
+    درجه سختی
+    <select id="difficulty">
+     <option value="1">آسان</option>
+     <option value="1.5" selected>متوسط</option>
+     <option value="2">سخت</option>
+    </select>
+   </label>
+
+   <label>
+    مرحله
+    <select id="level">
+     <option value="1">مرحله ۱</option>
+     <option value="2">مرحله ۲</option>
+     <option value="3">مرحله ۳</option>
+     <option value="4">مرحله ۴</option>
+     <option value="5">مرحله ۵</option>
+    </select>
+   </label>
+
+   <button class="primary" onclick="startGame()">شروع بازی</button>
+  </div>
+
+  <div id="gameArea" style="display:none">
+   <div class="hud">
+    <span>امتیاز: <b id="score">۰</b></span>
+    <span>مرحله: <b id="stage">۱</b></span>
+    <span>رکورد: <b id="record">۰</b></span>
+    <span id="speedHud" style="display:none">سرعت: <b id="speed">۰</b></span>
+   </div>
+
+   <canvas id="screen"></canvas>
+
+   <div id="message">
+    <h3 id="messageTitle">بازی متوقف شد</h3>
+    <p id="messageText">برای ادامه دکمه ادامه را بزن.</p>
+    <button class="primary" onclick="resumeGame()">ادامه</button>
+   </div>
+
+   <div class="game-buttons">
+    <button onclick="pauseGame()">توقف</button>
+    <button onclick="restartGame()">شروع دوباره</button>
+    <button onclick="nextLevel()">مرحله بعد</button>
+    <button onclick="fullScreen()">تمام‌صفحه</button>
+   </div>
+
+   <div class="touch">
+    <button id="touchLeft">◀</button>
+    <button id="touchUp">▲</button>
+    <button id="touchDown">▼</button>
+    <button id="touchRight">▶</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ GAMEZONE PRO · بازی کن، پیشرفت کن، رکورد بزن
+</footer>
+
 <script>
-(() => {
-"use strict";
-
-const canvas=document.getElementById("screen");
-const ctx=canvas.getContext("2d");
-const W=900,H=506;
-const $=id=>document.getElementById(id);
-
-const games=[
-["racing","🏎️ مسابقه ماشین"],
-["speed","🏁 مسابقه سرعت"],
-["basket","🏀 بسکتبال"],
-["soccer","⚽ فوتبال"],
-["pong","🏓 پونگ"],
-["breakout","🧱 شکستن آجر"],
-["snake","🐍 مار"],
-["memory","🧠 حافظه"],
-["reaction","⚡ واکنش"],
-["guess","🔢 حدس عدد"],
-["ttt","❎ دوز"],
-["target","🎯 هدف‌گیری"],
-["balloon","🎈 بادکنک"],
-["dodge","☄️ فرار از سنگ"],
-["zombie","🧟 فرار از زامبی"],
-["puzzle","🧩 پازل"],
-["arcade","✨ شکار هدف"],
-["world","🏗️ ساخت‌وساز"],
-["runner","🏃 دونده"]
+const gameList=[
+ ['memory','🧠','حافظه برتر','فکری','جفت کارت‌های مشابه را پیدا کن.'],
+ ['reaction','⚡','واکنش سریع','مهارتی','سرعت واکنش خودت را آزمایش کن.'],
+ ['guess','🔢','حدس عدد','فکری','عدد مخفی را با راهنمایی پیدا کن.'],
+ ['ttt','⭕','دوز','فکری','با استراتژی در برابر حریف بازی کن.'],
+ ['target','🎯','هدف‌گیری دقیق','آرکید','هدف‌های متحرک را لمس کن.'],
+ ['balloon','🎈','بادکنک‌ها','آرکید','بادکنک‌های رنگی را بگیر.'],
+ ['dodge','☄️','فرار از شهاب','آرکید','از موانع فضایی عبور کن.'],
+ ['pong','🏓','پونگ','ورزشی','توپ را به سمت حریف برگردان.'],
+ ['breakout','🧱','آجرشکن','آرکید','دیوار آجری را با توپ بشکن.'],
+ ['snake','🐍','مار','آرکید','غذا جمع کن و رشد کن.'],
+ ['world','🏙️','شهرسازی','ساخت‌وساز','شهر و ساختمان‌های مدرن طراحی کن.'],
+ ['car','🏎️','رانندگی حرفه‌ای','رانندگی','با ماشین در پیست رانندگی کن.'],
+ ['zombie','🧟','فرار زامبی','ماجراجویی','در مسیر کارتونی از موانع عبور کن.'],
+ ['basket','🏀','بسکتبال','ورزشی','توپ را وارد حلقه کن.'],
+ ['football','⚽','فوتبال','ورزشی','توپ را به سمت دروازه بفرست.'],
+ ['puzzle','🧩','پازل','فکری','قطعه‌ها را کنار هم قرار بده.'],
+ ['arcade','✨','شکار نور','آرکید','نشان‌های نورانی را جمع کن.'],
+ ['speed','🚀','مسابقه سرعت','رانندگی','در مسیر مسابقه از رقبا جلو بزن.'],
+ ['build3d','🏢','معماری سه‌بعدی','ساخت‌وساز','ساختمان‌های مدرن و سازه‌های شهری بساز.']
 ];
 
-const names=Object.fromEntries(games);
-const hints={
-racing:"با چپ و راست فرمان بده، ▲ گاز و ▼ ترمز است. از ماشین‌های دیگر دوری کن.",
-speed:"در مسیر مسابقه حرکت کن و از خودروهای رقیب سبقت بگیر.",
-basket:"با چپ و راست حرکت کن و با ▲ توپ را به سمت حلقه پرتاب کن.",
-soccer:"به توپ نزدیک شو و با ▲ شوت بزن. توپ در زمین حرکت می‌کند.",
-pong:"راکت را حرکت بده و توپ را به سمت حریف برگردان.",
-breakout:"توپ را به آجرها بزن و همه را نابود کن.",
-snake:"با کلیدهای جهت‌دار حرکت کن و خوراکی‌ها را جمع کن.",
-memory:"کارت‌ها را لمس کن و جفت‌های مشابه را پیدا کن.",
-reaction:"وقتی صفحه سبز شد، سریع لمس کن.",
-guess:"عدد بین ۱ تا ۵۰ را حدس بزن.",
-ttt:"خانه‌های جدول را انتخاب کن و سه علامت را کنار هم قرار بده.",
-target:"هدف‌های رنگی را لمس کن.",
-balloon:"بادکنک‌ها را قبل از ناپدیدشدن بترکان.",
-dodge:"از موانع دوری کن.",
-zombie:"از تعقیب‌کننده‌ها فرار کن و زنده بمان.",
-puzzle:"خانه‌های پازل را جابه‌جا کن تا مرتب شوند.",
-arcade:"هدف‌های رنگی را لمس کن و امتیاز بگیر.",
-world:"روی زمین لمس کن تا بلوک بسازی.",
-runner:"از موانع عبور کن و تا جای ممکن پیش برو."
+const categories=['همه','فکری','مهارتی','آرکید','ورزشی','رانندگی','ماجراجویی','ساخت‌وساز'];
+const gamesElement=document.getElementById('games');
+const filtersElement=document.getElementById('filters');
+
+let selectedGame=null;
+let running=false;
+let score=0;
+let stage=1;
+let best=0;
+let scene,camera,renderer;
+let animationId=0;
+let player;
+let obstacles=[];
+let keys={};
+let elapsed=0;
+let gameClock=0;
+
+function createFilters(){
+ categories.forEach((category,index)=>{
+  const button=document.createElement('button');
+  button.textContent=category;
+  if(index===0)button.classList.add('active');
+
+  button.onclick=()=>{
+   document.querySelectorAll('.filters button')
+    .forEach(item=>item.classList.remove('active'));
+   button.classList.add('active');
+   renderGames(category);
+  };
+
+  filtersElement.appendChild(button);
+ });
+}
+
+function renderGames(category='همه'){
+ gamesElement.innerHTML='';
+
+ gameList.forEach(game=>{
+  if(category!=='همه'&&game[3]!==category)return;
+
+  const card=document.createElement('article');
+  card.className='game-card';
+
+  card.innerHTML=`
+   <div class="game-art">
+    <span>${game[1]}</span>
+   </div>
+   <div class="game-info">
+    <h3>${game[2]}</h3>
+    <p>${game[4]}</p>
+    <div class="game-bottom">
+     <span class="category">${game[3]}</span>
+     <button class="play">ورود به بازی</button>
+    </div>
+   </div>
+  `;
+
+  card.onclick=()=>openGame(game[0]);
+  gamesElement.appendChild(card);
+ });
+}
+
+function openGame(id){
+ selectedGame=gameList.find(game=>game[0]===id);
+
+ document.getElementById('homePage').style.display='none';
+ document.getElementById('gamePage').style.display='block';
+ document.getElementById('gameIcon').textContent=selectedGame[1];
+ document.getElementById('gameTitle').textContent=selectedGame[2];
+ document.getElementById('gameCategory').textContent=selectedGame[3];
+ document.getElementById('gameDescription').textContent=selectedGame[4];
+
+ document.getElementById('gameArea').style.display='none';
+ window.scrollTo(0,0);
+}
+
+function showHome(){
+ stopGame();
+ document.getElementById('homePage').style.display='block';
+ document.getElementById('gamePage').style.display='none';
+ window.scrollTo(0,0);
+}
+
+function scrollGames(){
+ document.getElementById('gamesSection')
+  .scrollIntoView({behavior:'smooth'});
+}
+
+function recordKey(){
+ return 'gamezone_record_'+selectedGame[0];
+}
+
+function updateHUD(){
+ document.getElementById('score').textContent=score;
+ document.getElementById('stage').textContent=stage;
+
+ best=Number(localStorage.getItem(recordKey())||0);
+ document.getElementById('record').textContent=best;
+}
+
+function saveRecord(){
+ best=Number(localStorage.getItem(recordKey())||0);
+
+ if(score>best){
+  localStorage.setItem(recordKey(),score);
+ }
+
+ updateHUD();
+}
+
+function startGame(){
+ stage=Number(document.getElementById('level').value);
+ score=0;
+ elapsed=0;
+ gameClock=0;
+
+ document.getElementById('gameArea').style.display='block';
+
+ setupScene();
+ running=true;
+
+ document.getElementById('message').style.display='none';
+
+ updateHUD();
+ animateGame();
+
+ document.getElementById('gameArea')
+  .scrollIntoView({behavior:'smooth'});
+}
+
+function setupScene(){
+ stopGame();
+
+ const canvas=document.getElementById('screen');
+
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x101923);
+ scene.fog=new THREE.Fog(0x101923,18,70);
+
+ camera=new THREE.PerspectiveCamera(
+  55,canvas.clientWidth/canvas.clientHeight,.1,150
+ );
+
+ renderer=new THREE.WebGLRenderer({
+  canvas:canvas,
+  antialias:true
+ });
+
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+ renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+ renderer.shadowMap.enabled=true;
+
+ const ambient=new THREE.HemisphereLight(
+  0xc5ddff,0x382016,2
+ );
+ scene.add(ambient);
+
+ const sun=new THREE.DirectionalLight(0xffd0a0,2.5);
+ sun.position.set(7,13,9);
+ sun.castShadow=true;
+ scene.add(sun);
+
+ const ground=new THREE.Mesh(
+  new THREE.PlaneGeometry(100,100),
+  new THREE.MeshStandardMaterial({
+   color:0x26323b,
+   roughness:.9
+  })
+ );
+
+ ground.rotation.x=-Math.PI/2;
+ ground.position.y=-.12;
+ ground.receiveShadow=true;
+ scene.add(ground);
+
+ const grid=new THREE.GridHelper(
+  100,100,0x875039,0x34404b
+ );
+ grid.position.y=-.1;
+ scene.add(grid);
+
+ obstacles=[];
+
+ player=new THREE.Group();
+
+ const carBody=new THREE.Mesh(
+  new THREE.BoxGeometry(1.2,.55,1.9),
+  new THREE.MeshStandardMaterial({
+   color:0xff5421,
+   metalness:.6,
+   roughness:.28
+  })
+ );
+
+ carBody.position.y=.6;
+ carBody.castShadow=true;
+ player.add(carBody);
+
+ const cabin=new THREE.Mesh(
+  new THREE.BoxGeometry(.85,.5,.8),
+  new THREE.MeshStandardMaterial({
+   color:0x29465a,
+   metalness:.4,
+   roughness:.2
+  })
+ );
+
+ cabin.position.set(0,1.08,-.12);
+ player.add(cabin);
+
+ for(const x of [-.65,.65]){
+  for(const z of [-.58,.58]){
+   const wheel=new THREE.Mesh(
+    new THREE.CylinderGeometry(.2,.2,.16,18),
+    new THREE.MeshStandardMaterial({color:0x101010})
+   );
+
+   wheel.rotation.z=Math.PI/2;
+   wheel.position.set(x,.28,z);
+   player.add(wheel);
+  }
+ }
+
+ scene.add(player);
+
+ const isDriving=
+  selectedGame[0]==='car'||
+  selectedGame[0]==='speed';
+
+ document.getElementById('speedHud').style.display=
+  isDriving?'block':'none';
+
+ camera.position.set(
+  0,isDriving?5:7,isDriving?10:13
+ );
+
+ camera.lookAt(0,0,-3);
+
+ for(let i=0;i<18;i++){
+  const obstacle=new THREE.Mesh(
+   new THREE.BoxGeometry(
+    .8+Math.random(),
+    .8+Math.random(),
+    .8+Math.random()
+   ),
+   new THREE.MeshStandardMaterial({
+    color:new THREE.Color().setHSL(
+     Math.random()*.1+.03,.6,.42
+    ),
+    roughness:.55
+   })
+  );
+
+  obstacle.position.set(
+   (Math.random()-.5)*15,
+   .5,
+   -Math.random()*40-5
+  );
+
+  obstacle.castShadow=true;
+  scene.add(obstacle);
+  obstacles.push(obstacle);
+ }
+
+ gameClock=0;
+}
+
+function animateGame(){
+ if(!running)return;
+
+ animationId=requestAnimationFrame(animateGame);
+
+ elapsed++;
+ gameClock+=1/60;
+
+ const difficulty=
+  Number(document.getElementById('difficulty').value);
+
+ const driving=
+  selectedGame[0]==='car'||
+  selectedGame[0]==='speed';
+
+ const movement=.1*difficulty*(1+stage*.1);
+
+ if(keys.ArrowLeft||keys.a){
+  player.position.x-=movement;
+ }
+
+ if(keys.ArrowRight||keys.d){
+  player.position.x+=movement;
+ }
+
+ if(keys.ArrowUp||keys.w){
+  player.position.z-=movement;
+ }
+
+ if(keys.ArrowDown||keys.s){
+  player.position.z+=movement;
+ }
+
+ player.position.x=Math.max(-6,Math.min(6,player.position.x));
+ player.position.z=Math.max(-7,Math.min(7,player.position.z));
+
+ if(driving){
+  obstacles.forEach(obstacle=>{
+   obstacle.position.z+=movement*2;
+
+   if(obstacle.position.z>3){
+    obstacle.position.z=-40-Math.random()*10;
+    obstacle.position.x=(Math.random()-.5)*14;
+    score+=10;
+   }
+
+   const collision=
+    Math.abs(obstacle.position.x-player.position.x)<.8&&
+    Math.abs(obstacle.position.z-player.position.z)<1;
+
+   if(collision){
+    score=Math.max(0,score-1);
+   }
+  });
+
+  document.getElementById('speed').textContent=
+   Math.round(movement*100);
+
+  camera.position.x+=(player.position.x*.3-camera.position.x)*.04;
+  camera.lookAt(player.position.x*.2,0,-3);
+ }else{
+  camera.lookAt(player.position.x*.15,0,-3);
+ }
+
+ if(elapsed%120===0){
+  score+=5*difficulty;
+  updateHUD();
+ }
+
+ if(elapsed%900===0){
+  stage=Math.min(5,stage+1);
+  updateHUD();
+ }
+
+ renderer.render(scene,camera);
+}
+
+function stopGame(){
+ running=false;
+
+ if(animationId){
+  cancelAnimationFrame(animationId);
+  animationId=0;
+ }
+
+ if(renderer){
+  renderer.dispose();
+  renderer=null;
+ }
+}
+
+function pauseGame(){
+ if(!running)return;
+
+ running=false;
+ cancelAnimationFrame(animationId);
+
+ saveRecord();
+
+ document.getElementById('message').style.display='block';
+ document.getElementById('messageTitle').textContent='بازی متوقف شد';
+ document.getElementById('messageText').textContent=
+  'برای ادامه بازی دکمه ادامه را بزن.';
+}
+
+function resumeGame(){
+ if(!renderer){
+  startGame();
+  return;
+ }
+
+ document.getElementById('message').style.display='none';
+ running=true;
+ animateGame();
+}
+
+function restartGame(){
+ startGame();
+}
+
+function nextLevel(){
+ stage=Math.min(5,stage+1);
+ document.getElementById('level').value=stage;
+ score+=25;
+ updateHUD();
+}
+
+function fullScreen(){
+ const canvas=document.getElementById('screen');
+
+ if(!document.fullscreenElement){
+  canvas.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+
+document.addEventListener('keydown',event=>{
+ keys[event.key]=true;
+
+ if(event.key===' '){
+  event.preventDefault();
+ }
+});
+
+document.addEventListener('keyup',event=>{
+ keys[event.key]=false;
+});
+
+const touchKeys={
+ touchLeft:'ArrowLeft',
+ touchRight:'ArrowRight',
+ touchUp:'ArrowUp',
+ touchDown:'ArrowDown'
 };
 
-let mode="racing";
-let score=0,record=0,raf=0,last=0;
-let keys={},touch={left:false,right:false,up:false,down:false};
-let s={};
+Object.entries(touchKeys).forEach(([id,key])=>{
+ const button=document.getElementById(id);
 
-function random(a,b){return Math.random()*(b-a)+a}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function saveRecord(){
- let key="gamezone-record-"+mode;
- let old=Number(localStorage.getItem(key)||0);
- if(score>old)localStorage.setItem(key,score);
- record=Math.max(old,score);
-}
-function setScore(v){score=v;$("score").textContent="امتیاز: "+score}
-function circle(x,y,r,color){
- ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
-}
-function rect(x,y,w,h,color){
- ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
-}
-function label(t,x,y,size=22,color="#fff",align="center"){
- ctx.fillStyle=color;ctx.font="bold "+size+"px Tahoma";
- ctx.textAlign=align;ctx.fillText(t,x,y);
-}
-function ball(x,y,r){
- let g=ctx.createRadialGradient(x-r*.4,y-r*.4,2,x,y,r);
- g.addColorStop(0,"#fff");g.addColorStop(.5,"#e8edf5");g.addColorStop(1,"#65738c");
- circle(x,y,r,g);
- ctx.strokeStyle="#26344d";ctx.lineWidth=2;
- ctx.beginPath();ctx.arc(x,y,r*.7,0,Math.PI*2);ctx.stroke();
-}
+ button.addEventListener('pointerdown',event=>{
+  event.preventDefault();
+  keys[key]=true;
+ });
 
-function drawCar(x,y,color,scale=1){
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
- rect(-27,-34,12,25,"#080a10");
- rect(15,-34,12,25,"#080a10");
- rect(-27,18,12,25,"#080a10");
- rect(15,18,12,25,"#080a10");
- rect(-21,-47,42,94,color);
- rect(-15,-32,30,23,"#9feaff");
- rect(-15,8,30,20,"#15243b");
- rect(-16,-45,10,5,"#fff3b0");
- rect(6,-45,10,5,"#fff3b0");
- ctx.restore();
-}
-
-function makeRoad(){
- rect(0,0,W,H,"#17432d");
- ctx.fillStyle="#343943";
- ctx.beginPath();
- ctx.moveTo(300,0);ctx.lineTo(600,0);
- ctx.lineTo(850,H);ctx.lineTo(50,H);
- ctx.closePath();ctx.fill();
-
- ctx.strokeStyle="#fff";ctx.lineWidth=5;
- ctx.beginPath();
- ctx.moveTo(300,0);ctx.lineTo(50,H);
- ctx.moveTo(600,0);ctx.lineTo(850,H);
- ctx.stroke();
-
- for(let i=0;i<10;i++){
-  let y=(i*75+s.road)%H;
-  rect(447,y,6,36,"#ffe7a0");
- }
-}
-
-function init(){
- score=0;
- record=Number(localStorage.getItem("gamezone-record-"+mode)||0);
- $("record").textContent="رکورد: "+record;
- $("speed").textContent="سرعت: ۰";
- $("score").textContent="امتیاز: ۰";
- $("title").textContent=names[mode];
- $("hint").textContent=hints[mode]||"بازی را شروع کن.";
- s={time:0,objects:[],targets:[],obstacles:[],blocks:[]};
-
- if(mode==="racing"||mode==="speed"){
-  s.carX=450;s.speed=0;s.road=0;
-  s.cars=[];
-  for(let i=0;i<5;i++){
-   s.cars.push({x:random(350,550),y:-i*150-100,v:random(2,5)});
-  }
- }
- if(mode==="basket"){
-  s.playerX=450;s.ballX=450;s.ballY=390;
-  s.bvx=0;s.bvy=0;s.shot=false;
- }
- if(mode==="soccer"){
-  s.playerX=450;s.ballX=450;s.ballY=260;
-  s.bvx=3;s.bvy=2;
- }
- if(mode==="pong"||mode==="breakout"){
-  s.paddle=450;s.ballX=450;s.ballY=250;
-  s.bvx=4;s.bvy=3;
-  s.bricks=[];
-  if(mode==="breakout"){
-   for(let r=0;r<4;r++)for(let c=0;c<10;c++)
-    s.bricks.push({x:70+c*77,y:55+r*30,on:true});
-  }
- }
- if(mode==="snake"){
-  s.snake=[{x:10,y:8}];s.dir={x:1,y:0};
-  s.food={x:20,y:10};s.tick=0;
- }
- if(mode==="memory"){
-  s.cards=Array.from({length:16},(_,i)=>Math.floor(i/2)).sort(()=>Math.random()-.5);
-  s.open=[];s.matched=[];
- }
- if(mode==="reaction"){s.wait=random(1500,4000);s.ready=false;s.start=performance.now();s.done=false}
- if(mode==="guess"){s.answer=Math.floor(random(1,51));s.guesses=0}
- if(mode==="ttt"){s.cells=Array(9).fill("");s.turn="X"}
- if(["target","balloon","arcade"].includes(mode)){s.spawn=0}
- if(["dodge","zombie","runner"].includes(mode)){s.playerX=450;s.spawn=0}
- if(mode==="puzzle"){s.tiles=Array.from({length:15},(_,i)=>i+1).concat(0).sort(()=>Math.random()-.5)}
- if(mode==="world"){s.blocks=[]}
-}
-
-function start(id){
- mode=id;cancelAnimationFrame(raf);
- init();
- document.querySelectorAll(".games button").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
- last=performance.now();
- raf=requestAnimationFrame(loop);
-}
-
-games.forEach(([id,name])=>{
- let b=document.createElement("button");
- b.textContent=name;b.dataset.id=id;
- b.onclick=()=>start(id);
- $("games").appendChild(b);
+ ['pointerup','pointerleave','pointercancel'].forEach(type=>{
+  button.addEventListener(type,()=>{
+   keys[key]=false;
+  });
+ });
 });
 
-function updateRacing(dt){
- let accel=(touch.up||keys.ArrowUp?1:0)-(touch.down||keys.ArrowDown?1:0);
- s.speed=clamp(s.speed+accel*dt*.009-.0003*dt,0,13);
- let steer=(touch.right||keys.ArrowRight?1:0)-(touch.left||keys.ArrowLeft?1:0);
- s.carX=clamp(s.carX+steer*(4+s.speed*.7)*dt*.07,100,800);
- s.road=(s.road+s.speed*dt*.08)%75;
+window.addEventListener('resize',()=>{
+ if(!renderer||!camera)return;
 
- s.cars.forEach(c=>{
-  c.y+=(s.speed+c.v)*dt*.08;
-  if(c.y>560){c.y=-random(100,400);c.x=random(350,550);score+=10}
-  if(Math.abs(c.x-s.carX)<43&&Math.abs(c.y-420)<70){
-   s.speed=0;c.y=-100;score=Math.max(0,score-5);
-  }
- });
- $("speed").textContent="سرعت: "+Math.round(s.speed*18)+" km/h";
-}
+ const canvas=document.getElementById('screen');
 
-function drawRacing(){
- makeRoad();
- s.cars.forEach(c=>drawCar(c.x,c.y,"#f04d69",.8));
- drawCar(s.carX,420,"#20dfff",1);
- label("RACE",450,30,18);
-}
+ camera.aspect=canvas.clientWidth/canvas.clientHeight;
+ camera.updateProjectionMatrix();
 
-function updateBasket(dt){
- let steer=(touch.right||keys.ArrowRight?1:0)-(touch.left||keys.ArrowLeft?1:0);
- s.playerX=clamp(s.playerX+steer*dt*.25,60,840);
-
- if((touch.up||keys.ArrowUp)&&!s.shot){
-  s.shot=true;s.ballX=s.playerX;s.ballY=380;
-  s.bvx=(450-s.playerX)*.012;s.bvy=-8;
- }
- if(s.shot){
-  s.ballX+=s.bvx*dt*.06;s.ballY+=s.bvy*dt*.06;s.bvy+=.18*dt*.06;
-  if(s.ballY<155&&s.ballY>110&&s.ballX>405&&s.ballX<495){
-   score+=2;s.shot=false;s.ballY=380;
-  }
-  if(s.ballY>520){s.shot=false;s.ballY=380}
- }
-}
-function drawBasket(){
- rect(0,0,W,H,"#a76a3d");
- for(let y=0;y<H;y+=35)rect(0,y,W,2,"#c18a57");
- rect(405,45,90,90,"#d9edff");
- rect(420,60,60,60,"#405b7a");
- ctx.strokeStyle="#ff705d";ctx.lineWidth=8;
- ctx.beginPath();ctx.ellipse(450,165,48,13,0,0,Math.PI*2);ctx.stroke();
- ctx.strokeStyle="#fff";ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(410,165);ctx.lineTo(420,220);ctx.lineTo(480,220);ctx.lineTo(490,165);ctx.stroke();
- circle(s.playerX,445,24,"#28dfff");
- ball(s.ballX,s.ballY,17);
- label("امتیاز: "+score,90,40);
-}
-
-function updateSoccer(dt){
- let steer=(touch.right||keys.ArrowRight?1:0)-(touch.left||keys.ArrowLeft?1:0);
- s.playerX=clamp(s.playerX+steer*dt*.24,50,850);
- s.ballX+=s.bvx*dt*.06;s.ballY+=s.bvy*dt*.06;
- s.bvx*=.999;s.bvy*=.999;
- if(s.ballX<25||s.ballX>875)s.bvx*=-1;
- if(s.ballY<25||s.ballY>480)s.bvy*=-1;
- if((touch.up||keys.ArrowUp)&&Math.hypot(s.ballX-s.playerX,s.ballY-420)<110){
-  s.bvx+=(s.ballX-s.playerX)*.05;s.bvy-=6;score++;
- }
-}
-function drawSoccer(){
- rect(0,0,W,H,"#176d3b");
- for(let x=0;x<W;x+=112)rect(x,0,2,H,"#ffffff20");
- ctx.strokeStyle="white";ctx.lineWidth=3;ctx.strokeRect(25,20,850,466);
- ctx.beginPath();ctx.arc(450,250,70,0,Math.PI*2);ctx.stroke();
- rect(375,20,150,10,"white");
- rect(395,20,110,40,"#ffffff22");
- circle(s.playerX,420,22,"#35dfff");
- ball(s.ballX,s.ballY,17);
- label("GOAL",450,18,15);
-}
-
-function updatePong(dt){
- let move=(touch.right||keys.ArrowRight?1:0)-(touch.left||keys.ArrowLeft?1:0);
- s.paddle=clamp(s.paddle+move*dt*.4,65,835);
- s.ballX+=s.bvx*dt*.06;s.ballY+=s.bvy*dt*.06;
- if(s.ballX<15||s.ballX>885)s.bvx*=-1;
- if(s.ballY<15)s.bvy*=-1;
- if(s.ballY>460&&Math.abs(s.ballX-s.paddle)<75){s.bvy=-Math.abs(s.bvy);score++}
- if(s.ballY>510){s.ballX=450;s.ballY=250;s.bvy=-4}
-}
-function drawPong(){
- rect(0,0,W,H,"#0c2942");
- ctx.setLineDash([12,12]);ctx.strokeStyle="#a5d6ef";
- ctx.beginPath();ctx.moveTo(450,0);ctx.lineTo(450,H);ctx.stroke();ctx.setLineDash([]);
- rect(s.paddle-65,480,130,15,"#3de1ff");
- rect(370,25,160,12,"#ff77b7");
- ball(s.ballX,s.ballY,14);
-}
-
-function updateBreakout(dt){
- let move=(touch.right||keys.ArrowRight?1:0)-(touch.left||keys.ArrowLeft?1:0);
- s.paddle=clamp(s.paddle+move*dt*.4,65,835);
- s.ballX+=s.bvx*dt*.06;s.ballY+=s.bvy*dt*.06;
- if(s.ballX<12||s.ballX>888)s.bvx*=-1;
- if(s.ballY<15)s.bvy*=-1;
- if(s.ballY>460&&Math.abs(s.ballX-s.paddle)<75)s.bvy=-Math.abs(s.bvy);
- if(s.ballY>510){s.ballX=450;s.ballY=300;s.bvy=-4}
- s.bricks.forEach(b=>{
-  if(b.on&&s.ballX>b.x&&s.ballX<b.x+65&&s.ballY>b.y&&s.ballY<b.y+20){
-   b.on=false;s.bvy*=-1;score+=5;
-  }
- });
-}
-function drawBreakout(){
- rect(0,0,W,H,"#111a35");
- s.bricks.forEach((b,i)=>{if(b.on)rect(b.x,b.y,65,20,["#ff5d83","#ffc65b","#4ee5ce","#748bff"][Math.floor(b.y/30)%4])});
- rect(s.paddle-65,480,130,15,"#48e3ff");
- ball(s.ballX,s.ballY,13);
-}
-
-function updateSnake(dt){
- s.tick+=dt;
- if(s.tick<145)return;
- s.tick=0;
- let h={x:s.snake[0].x+s.dir.x,y:s.snake[0].y+s.dir.y};
- s.snake.unshift(h);
- if(h.x===s.food.x&&h.y===s.food.y){
-  score+=10;s.food={x:Math.floor(random(1,28)),y:Math.floor(random(1,15))};
- }else s.snake.pop();
- if(h.x<0||h.x>29||h.y<0||h.y>15||s.snake.slice(1).some(p=>p.x===h.x&&p.y===h.y)){
-  s.snake=[{x:10,y:8}];s.dir={x:1,y:0};
- }
-}
-function drawSnake(){
- rect(0,0,W,H,"#0e271e");
- s.snake.forEach((p,i)=>rect(p.x*30,p.y*30,27,27,i?"#40c987":"#b4ff75"));
- rect(s.food.x*30,s.food.y*30,25,25,"#ff657b");
-}
-
-function updateTargets(dt){
- s.spawn+=dt;
- if(s.spawn>850){
-  s.spawn=0;s.targets.push({x:random(60,840),y:random(70,450),r:24,life:2500});
- }
- s.targets.forEach(o=>o.life-=dt);
- s.targets=s.targets.filter(o=>o.life>0);
-}
-function drawTargets(){
- rect(0,0,W,H,"#102442");
- s.targets.forEach(o=>{
-  circle(o.x,o.y,o.r,mode==="balloon"?"#ff62b8":"#ffce5c");
-  circle(o.x-6,o.y-7,5,"white");
- });
- label("هدف‌ها را لمس کن",450,35,20);
-}
-
-function updateDodge(dt){
- s.spawn+=dt;
- if(s.spawn>650){s.spawn=0;s.obstacles.push({x:random(70,830),y:-40})}
- s.obstacles.forEach(o=>o.y+=dt*.25);
- s.obstacles=s.obstacles.filter(o=>o.y<550);
- let move=(touch.right||keys.ArrowRight?1:0)-(touch.left||keys.ArrowLeft?1:0);
- s.playerX=clamp(s.playerX+move*dt*.3,40,860);
- s.obstacles.forEach(o=>{
-  if(Math.abs(o.x-s.playerX)<35&&Math.abs(o.y-440)<35)score=Math.max(0,score-1);
- });
- score+=.005*dt;
-}
-function drawDodge(){
- rect(0,0,W,H,"#17243c");
- s.obstacles.forEach(o=>{
-  if(mode==="zombie"){circle(o.x,o.y,22,"#a4d64d");circle(o.x-7,o.y-4,4,"#202a1d");circle(o.x+7,o.y-4,4,"#202a1d")}
-  else rect(o.x-20,o.y-20,40,40,"#ff647c");
- });
- circle(s.playerX,440,23,"#45e5ff");
- label("از موانع دوری کن",450,35,20);
-}
-
-function drawMemory(){
- rect(0,0,W,H,"#111b36");
- s.cards.forEach((v,i)=>{
-  let x=100+(i%4)*180,y=45+Math.floor(i/4)*112;
-  let visible=s.open.includes(i)||s.matched.includes(i);
-  rect(x,y,145,90,visible?"#286b86":"#283a65");
-  label(visible?["★","◆","●","▲","✦","♥","☀","⬟"][v]:"؟",x+72,y+58,30);
- });
-}
-function drawGuess(){
- rect(0,0,W,H,"#111b36");
- label("عدد بین ۱ تا ۵۰ را حدس بزن",450,180,30);
- label("تعداد حدس‌ها: "+s.guesses,450,245,23,"#bcd0ef");
- label("از دکمه حدس در پنجره استفاده کن",450,300,18);
-}
-function drawTtt(){
- rect(0,0,W,H,"#111b36");
- for(let i=1;i<3;i++){rect(300+i*100,100,4,300,"#8ba4d8");rect(300,100+i*100,300,4,"#8ba4d8")}
- s.cells.forEach((v,i)=>label(v,350+(i%3)*100,175+Math.floor(i/3)*100,55));
-}
-function drawPuzzle(){
- rect(0,0,W,H,"#101a32");
- s.tiles.forEach((v,i)=>{
-  let x=290+(i%4)*82,y=45+Math.floor(i/4)*82;
-  rect(x,y,74,74,v?"#315b88":"#101a32");
-  if(v)label(v,x+37,y+48,22);
- });
-}
-function drawWorld(){
- rect(0,0,W,H,"#9bc7e8");rect(0,380,W,126,"#567b50");
- s.blocks.forEach(b=>rect(b.x-22,b.y-22,44,44,b.c));
- label("برای ساخت بلوک روی زمین لمس کن",450,35,22,"#14223c");
-}
-function drawReaction(){
- rect(0,0,W,H,s.ready?"#20a65a":"#9b303b");
- label(s.ready?"حالا لمس کن!":"صبر کن تا سبز شود",450,240,32);
-}
-function drawRunner(){
- rect(0,0,W,H,"#18283c");
- s.obstacles.forEach(o=>rect(o.x-20,o.y-20,40,40,"#ff647c"));
- circle(s.playerX,430,23,"#45e5ff");
- label("از موانع بپر",450,35);
-}
-
-function update(dt){
- s.time+=dt;
- if(mode==="racing"||mode==="speed")updateRacing(dt);
- if(mode==="basket")updateBasket(dt);
- if(mode==="soccer")updateSoccer(dt);
- if(mode==="pong")updatePong(dt);
- if(mode==="breakout")updateBreakout(dt);
- if(mode==="snake")updateSnake(dt);
- if(["target","balloon","arcade"].includes(mode))updateTargets(dt);
- if(["dodge","zombie","runner"].includes(mode))updateDodge(dt);
- if(mode==="reaction"&&!s.ready&&!s.done&&performance.now()-s.start>s.wait)s.ready=true;
-}
-
-function draw(){
- ctx.clearRect(0,0,W,H);
- if(mode==="racing"||mode==="speed")drawRacing();
- else if(mode==="basket")drawBasket();
- else if(mode==="soccer")drawSoccer();
- else if(mode==="pong")drawPong();
- else if(mode==="breakout")drawBreakout();
- else if(mode==="snake")drawSnake();
- else if(["target","balloon","arcade"].includes(mode))drawTargets();
- else if(["dodge","zombie"].includes(mode))drawDodge();
- else if(mode==="memory")drawMemory();
- else if(mode==="guess")drawGuess();
- else if(mode==="ttt")drawTtt();
- else if(mode==="puzzle")drawPuzzle();
- else if(mode==="world")drawWorld();
- else if(mode==="reaction")drawReaction();
- else if(mode==="runner")drawRunner();
-}
-
-function loop(now){
- let dt=Math.min(40,now-last);last=now;
- update(dt);draw();
- $("score").textContent="امتیاز: "+Math.floor(score);
- $("record").textContent="رکورد: "+Math.max(record,Math.floor(score));
- saveRecord();
- raf=requestAnimationFrame(loop);
-}
-
-function canvasPoint(e){
- let r=canvas.getBoundingClientRect();
- return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
-}
-canvas.addEventListener("pointerdown",e=>{
- let p=canvasPoint(e),x=p.x,y=p.y;
- if(mode==="basket"&&!s.shot){
-  s.playerX=x;s.shot=true;s.ballX=x;s.ballY=380;s.bvx=(450-x)*.012;s.bvy=-8;
- }
- else if(["target","balloon","arcade"].includes(mode)){
-  let i=s.targets.findIndex(o=>Math.hypot(o.x-x,o.y-y)<o.r+12);
-  if(i>=0){s.targets.splice(i,1);score+=5}
- }
- else if(mode==="memory"){
-  let c=Math.floor((y-45)/112)*4+Math.floor((x-100)/180);
-  if(c>=0&&c<16&&!s.matched.includes(c)&&!s.open.includes(c)){
-   s.open.push(c);
-   if(s.open.length===2){
-    let [a,b]=s.open;
-    if(s.cards[a]===s.cards[b]){
-     s.matched.push(a,b);score+=10;s.open=[];
-    }else{
-     setTimeout(()=>{s.open=[]},650);
-    }
-   }
-  }
- }
- else if(mode==="world"){
-  s.blocks.push({x,y,c:["#ff6e91","#5fe2d1","#f4c65e","#8b9cff"][Math.floor(random(0,4))]});
- }
- else if(mode==="puzzle"){
-  let i=Math.floor((y-45)/82)*4+Math.floor((x-290)/82);
-  if(i>=0&&i<16){
-   let z=s.tiles.indexOf(0);
-   if(Math.abs(z%4-i%4)+Math.abs(Math.floor(z/4)-Math.floor(i/4))===1){
-    [s.tiles[z],s.tiles[i]]=[s.tiles[i],s.tiles[z]];
-    if(s.tiles.every((v,j)=>v===(j===15?0:j+1)))score+=100;
-   }
-  }
- }
- else if(mode==="ttt"){
-  let col=Math.floor((x-300)/100),row=Math.floor((y-100)/100),i=row*3+col;
-  if(col>=0&&col<3&&row>=0&&row<3&&!s.cells[i]){
-   s.cells[i]=s.turn;s.turn=s.turn==="X"?"O":"X";
-   let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-   if(wins.some(a=>a.every(n=>s.cells[n]===s.cells[a[0]]))){score+=10;setTimeout(()=>start("ttt"),900)}
-  }
- }
- else if(mode==="reaction"&&s.ready&&!s.done){
-  s.done=true;score=Math.max(1,Math.floor(1000-(performance.now()-s.start-s.wait)));$("hint").textContent="زمان واکنش تو ثبت شد!";
- }
- else if(mode==="guess"){
-  let v=prompt("یک عدد بین ۱ تا ۵۰ وارد کن:");
-  if(v!==null&&Number(v)>=1&&Number(v)<=50){
-   s.guesses++;
-   if(Number(v)===s.answer){score+=20;alert("آفرین! درست حدس زدی.");start("guess")}
-   else alert(Number(v)<s.answer?"عدد بزرگ‌تری امتحان کن.":"عدد کوچک‌تری امتحان کن.");
-  }
- }
+ renderer.setSize(
+  canvas.clientWidth,
+  canvas.clientHeight,
+  false
+ );
 });
 
-function bind(id,key){
- let el=$(id);
- el.addEventListener("pointerdown",e=>{e.preventDefault();touch[key]=true});
- ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,()=>touch[key]=false));
-}
-bind("left","left");bind("right","right");bind("up","up");bind("down","down");
-
-window.addEventListener("keydown",e=>{
- keys[e.key]=true;
- if(mode==="snake"){
-  if(e.key==="ArrowUp")s.dir={x:0,y:-1};
-  if(e.key==="ArrowDown")s.dir={x:0,y:1};
-  if(e.key==="ArrowLeft")s.dir={x:-1,y:0};
-  if(e.key==="ArrowRight")s.dir={x:1,y:0};
- }
-});
-window.addEventListener("keyup",e=>keys[e.key]=false);
-$("restart").onclick=()=>start(mode);
-
-start("racing");
-})();
+createFilters();
+renderGames();
 </script>
+
 </body>
 </html>

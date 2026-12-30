@@ -8033,7 +8033,7 @@ async function getGameComments(gameId) {
       databaseId: DATABASE_ID,
       tableId: TABLE_ID,
       queries: [
-        Appwrite.Query.equal("gameId", gameId),
+        Appwrite.Query.equal("gameId", [gameId]),
         Appwrite.Query.orderDesc("$createdAt")
       ]
     });

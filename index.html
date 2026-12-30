@@ -7987,6 +7987,63 @@ renderGames();
 })();
 </script>
 
-<!-- بخش ۲۳ را اینجا قرار بده -->
+<!-- GAMEZONE PRO - Appwrite SDK -->
+<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+
+<script>
+const client = new Appwrite.Client();
+
+client
+  .setEndpoint("https://fra.cloud.appwrite.io/v1")
+  .setProject("6b350a5e000034eddf26");
+
+const tablesDB = new Appwrite.TablesDB(client);
+
+const DATABASE_ID = "6b350aee001cb9ad0c78";
+const TABLE_ID = "6b350b410006f2042372";
+
+// ثبت نظر
+async function submitGameComment(username, content, rating, gameId) {
+  try {
+    const row = await tablesDB.createRow({
+      databaseId: DATABASE_ID,
+      tableId: TABLE_ID,
+      rowId: Appwrite.ID.unique(),
+      data: {
+        username: username,
+        content: content,
+        rating: Number(rating),
+        gameId: gameId,
+        createdAt: new Date().toISOString()
+      }
+    });
+
+    return row;
+  } catch (error) {
+    console.error("Comment error:", error);
+    alert("ثبت نظر ناموفق بود.");
+    return null;
+  }
+}
+
+// دریافت نظرات
+async function getGameComments(gameId) {
+  try {
+    const result = await tablesDB.listRows({
+      databaseId: DATABASE_ID,
+      tableId: TABLE_ID,
+      queries: [
+        Appwrite.Query.equal("gameId", gameId),
+        Appwrite.Query.orderDesc("$createdAt")
+      ]
+    });
+
+    return result.rows;
+  } catch (error) {
+    console.error("Loading comments error:", error);
+    return [];
+  }
+}
+</script>
 </body>
 </html>

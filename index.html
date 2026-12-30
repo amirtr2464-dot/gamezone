@@ -8032,10 +8032,11 @@ async function getGameComments(gameId) {
     const result = await tablesDB.listRows({
       databaseId: DATABASE_ID,
       tableId: TABLE_ID,
-      queries: [
-        Appwrite.Query.equal("gameId", [gameId]),
-        Appwrite.Query.orderDesc("$createdAt")
-      ]
+     queries: [
+  Appwrite.Query.equal("gameId", [gameId]),
+  Appwrite.Query.orderDesc("$createdAt"),
+  Appwrite.Query.limit(100)
+]
     });
 
     return result.rows;

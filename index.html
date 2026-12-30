@@ -8089,9 +8089,46 @@ text-align:center;
   <button onclick="document.getElementById('commentsPage').style.display='none'">
     ✖ بستن
   </button>
+
   <h1>💬 نظرات کاربران GAMEZONE PRO</h1>
-  <p>بخش نظرات و امتیازدهی بازی‌ها</p>
-  <p>این بخش در مرحله بعد به دیتابیس متصل می‌شود.</p>
+  <p>نظرات و امتیازدهی بازی‌ها</p>
+
+  <div style="max-width:550px;margin:25px auto;">
+    <input id="commentUsername" type="text"
+      placeholder="نام کاربری"
+      maxlength="50"
+      style="width:90%;padding:12px;margin:8px;">
+
+    <select id="commentGame"
+      style="width:95%;padding:12px;margin:8px;">
+      <option value="drift-legends">Drift Legends</option>
+      <option value="dungeon-quest">Dungeon Quest</option>
+      <option value="gamezone">سایر بازی‌ها</option>
+    </select>
+
+    <select id="commentRating"
+      style="width:95%;padding:12px;margin:8px;">
+      <option value="5">⭐ ۵ ستاره</option>
+      <option value="4">⭐ ۴ ستاره</option>
+      <option value="3">⭐ ۳ ستاره</option>
+      <option value="2">⭐ ۲ ستاره</option>
+      <option value="1">⭐ ۱ ستاره</option>
+    </select>
+
+    <textarea id="commentContent"
+      placeholder="نظر خود را بنویسید..."
+      maxlength="1000"
+      style="width:90%;height:110px;padding:12px;margin:8px;">
+    </textarea>
+
+    <button onclick="sendCommentFromForm()"
+      style="background:#ff7900;color:white;padding:13px 30px;border:0;border-radius:10px;cursor:pointer;">
+      ارسال نظر
+    </button>
+  </div>
+
+  <h2>نظرات کاربران</h2>
+  <div id="commentsList">در انتظار دریافت نظرات...</div>
 </section>
 
 </body>

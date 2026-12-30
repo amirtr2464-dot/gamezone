@@ -8130,6 +8130,63 @@ text-align:center;
   <h2>نظرات کاربران</h2>
   <div id="commentsList">در انتظار دریافت نظرات...</div>
 </section>
+<script>
+async function sendCommentFromForm() {
+  const username = document.getElementById("commentUsername").value.trim();
+  const gameId = document.getElementById("commentGame").value;
+  const rating = Number(document.getElementById("commentRating").value);
+  const content = document.getElementById("commentContent").value.trim();
+
+  if (!username || !content) {
+    alert("نام کاربری و متن نظر را وارد کن.");
+    return;
+  }
+
+  const result = await submitGameComment(username, content, rating, gameId);
+
+  if (result) {
+    alert("نظر با موفقیت ثبت شد!");
+    document.getElementById("commentContent").value = "";
+    loadCommentsForSelectedGame();
+  }
+}
+
+async function loadCommentsForSelectedGame() {
+  const gameId = document.getElementById("commentGame").value;
+  const list = document.getElementById("commentsList");
+
+  list.textContent = "در حال دریافت نظرات...";
+
+  const comments = await getGameComments(gameId);
+  list.replaceChildren();
+
+  if (!comments.length) {
+    list.textContent = "هنوز نظری برای این بازی ثبت نشده است.";
+    return;
+  }
+
+  comments.forEach(comment => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#1f2937;padding:15px;margin:12px auto;border-radius:12px;max-width:500px;text-align:right;";
+
+    const name = document.createElement("h3");
+    name.textContent = comment.username;
+
+    const stars = document.createElement("p");
+    stars.textContent = "⭐".repeat(Number(comment.rating));
+
+    const message = document.createElement("p");
+    message.textContent = comment.content;
+
+    card.append(name, stars, message);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("commentGame")
+  .addEventListener("change", loadCommentsForSelectedGame);
+</script>
 
 </body>
 </html>
